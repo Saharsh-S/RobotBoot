@@ -1,0 +1,11 @@
+# Pretrained checkpoint and its VLM backbone, pinned to exact Hub commits.
+# Revisions fetched 2026-11-24 with huggingface_hub.HfApi().model_info(...).sha
+policy:
+  repo_id: lerobot/smolvla_base
+  revision: 5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6   # lastModified 2026-10-06
+backbone:
+  # SmolVLA's config names this backbone without a revision (configuration_smolvla.py:85).
+  # RobotBoot pins it by loading from a local snapshot at this commit.
+  repo_id: HuggingFaceTB/SmolVLM2-500M-Video-Instruct
+  revision: 4cde9d208e19519c36917aa170fffc7e381aa0ad   # lastModified 2026-11-13
+  allow_patterns: ["*.json", "*.txt", "model.safetensors"]   # skip the ONNX exports (~6 GB)

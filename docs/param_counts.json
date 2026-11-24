@@ -1,0 +1,65 @@
+{
+  "overall": {
+    "total": 450046176,
+    "trainable": 99880992,
+    "frozen": 350165184
+  },
+  "by_component": {
+    "vision_encoder": {
+      "total": 86433024,
+      "trainable": 0,
+      "frozen": 86433024
+    },
+    "vision_connector": {
+      "total": 11796480,
+      "trainable": 0,
+      "frozen": 11796480
+    },
+    "vlm_text_layers": {
+      "total": 204626880,
+      "trainable": 0,
+      "frozen": 204626880
+    },
+    "vlm_lm_head": {
+      "total": 47308800,
+      "trainable": 0,
+      "frozen": 47308800
+    },
+    "action_expert": {
+      "total": 98245840,
+      "trainable": 98245840,
+      "frozen": 0
+    },
+    "proj:state_proj": {
+      "total": 31680,
+      "trainable": 31680,
+      "frozen": 0
+    },
+    "proj:action_in_proj": {
+      "total": 23760,
+      "trainable": 23760,
+      "frozen": 0
+    },
+    "proj:action_out_proj": {
+      "total": 23072,
+      "trainable": 23072,
+      "frozen": 0
+    },
+    "proj:action_time_mlp_in": {
+      "total": 1037520,
+      "trainable": 1037520,
+      "frozen": 0
+    },
+    "proj:action_time_mlp_out": {
+      "total": 519120,
+      "trainable": 519120,
+      "frozen": 0
+    }
+  },
+  "flags": {
+    "freeze_vision_encoder": true,
+    "train_expert_only": true,
+    "train_state_proj": true
+  },
+  "label": "measured (counted from loaded checkpoint)"
+}

@@ -1,0 +1,85 @@
+{
+  "label": "measured",
+  "what": "one action-chunk prediction per call, batch size 1, synthetic input",
+  "device": "mps",
+  "dtype_note": "weights as stored in checkpoint (bf16 VLM/expert, fp32 projections)",
+  "num_denoising_steps": 10,
+  "chunk_size": 50,
+  "cameras": [
+    "observation.images.camera1",
+    "observation.images.camera2",
+    "observation.images.camera3"
+  ],
+  "image_shape_in": [
+    3,
+    256,
+    256
+  ],
+  "warmup_calls": 3,
+  "timed_calls": 30,
+  "load_seconds_excluding_download": 41.35,
+  "normalization_stats_coverage": {
+    "preprocessor.NormalizerProcessorStep": {
+      "observation.state": false,
+      "action": false
+    },
+    "postprocessor.UnnormalizerProcessorStep": {
+      "observation.state": false,
+      "action": false
+    }
+  },
+  "cold_call": {
+    "end_to_end_s": 1.8463,
+    "model_only_s": 1.8438
+  },
+  "end_to_end": {
+    "p50_s": 1.1549,
+    "p95_s": 1.1888,
+    "mean_s": 1.1584,
+    "min_s": 1.1321,
+    "max_s": 1.2084
+  },
+  "model_only": {
+    "p50_s": 1.1519,
+    "p95_s": 1.1863,
+    "mean_s": 1.1558,
+    "min_s": 1.1298,
+    "max_s": 1.2058
+  },
+  "environment": {
+    "python": "3.12.15",
+    "platform": "macOS-15.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "torch.cuda.is_available": "False",
+    "torch.backends.mps.is_available": "True",
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "lerobot": "0.7.0",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "transformers": "5.22.2",
+    "accelerate": "1.16.0",
+    "huggingface-hub": "2.4.0",
+    "safetensors": "0.8.0",
+    "numpy": "2.2.6",
+    "num2words": "0.5.14",
+    "torchcodec": "not installed",
+    "av": "not installed",
+    "pytest": "9.2.0"
+  },
+  "checkpoint": {
+    "policy_repo_id": "lerobot/smolvla_base",
+    "policy_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "backbone_repo_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "backbone_revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+    "backbone_allow_patterns": [
+      "*.json",
+      "*.txt",
+      "model.safetensors"
+    ]
+  },
+  "caveats": [
+    "Measured on a laptop with other applications running; memory pressure/swap varies.",
+    "Synthetic input; real input differs only in pixel/state values, not shapes.",
+    "Checkpoint ships no stats for observation.state/action, so normalization is a no-op; output values are not in joint units (see normalization_stats_coverage)."
+  ]
+}

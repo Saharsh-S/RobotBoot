@@ -1,0 +1,19 @@
+python: 3.12.15
+platform: macOS-15.6-arm64-arm-64bit
+machine: arm64
+torch.cuda.is_available: False
+torch.backends.mps.is_available: True
+ffmpeg: ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers
+lerobot: 0.7.0
+torch: 2.15.0
+torchvision: 0.29.2
+transformers: 5.22.2
+accelerate: 1.16.0
+huggingface-hub: 2.4.0
+safetensors: 0.8.0
+numpy: 2.2.6
+num2words: 0.5.14
+torchcodec: not installed
+av: not installed
+pytest: 9.2.0
+SmolVLAPolicy module: lerobot.policies.smolvla.modeling_smolvla
