@@ -1,0 +1,462 @@
+{
+ "label": "measured",
+ "dataset": {
+  "repo_id": "lerobot/libero",
+  "revision": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+  "codebase_version": "v3.0"
+ },
+ "episodes_requested": 5,
+ "episodes_loaded": 5,
+ "episodes_missing": [],
+ "frames": 722,
+ "fps": 10.0,
+ "tasks": {
+  "20": {
+   "text": "pick up the orange juice and place it in the basket",
+   "episodes": 2
+  },
+  "22": {
+   "text": "pick up the cream cheese and place it in the basket",
+   "episodes": 1
+  },
+  "24": {
+   "text": "pick up the alphabet soup and place it in the basket",
+   "episodes": 1
+  },
+  "28": {
+   "text": "pick up the tomato sauce and place it in the basket",
+   "episodes": 1
+  }
+ },
+ "cameras": {
+  "observation.images.image": {
+   "shape_hwc": [
+    256,
+    256,
+    3
+   ],
+   "codec": "av1"
+  },
+  "observation.images.image2": {
+   "shape_hwc": [
+    256,
+    256,
+    3
+   ],
+   "codec": "av1"
+  }
+ },
+ "state": {
+  "dim": 8,
+  "names_in_metadata": [
+   "state"
+  ],
+  "per_dim": [
+   {
+    "index": 0,
+    "name": "observation.state[0]",
+    "min": -0.16131778061389923,
+    "max": 0.1057778000831604,
+    "mean": -0.0071523212838890335,
+    "std": 0.06237407102262276,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 722
+   },
+   {
+    "index": 1,
+    "name": "observation.state[1]",
+    "min": -0.24533309042453766,
+    "max": 0.28055769205093384,
+    "mean": 0.009326924517879693,
+    "std": 0.1624185369855488,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 722
+   },
+   {
+    "index": 2,
+    "name": "observation.state[2]",
+    "min": 0.009326196275651455,
+    "max": 0.3075486123561859,
+    "mean": 0.19540129570352363,
+    "std": 0.07277781880929016,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 722
+   },
+   {
+    "index": 3,
+    "name": "observation.state[3]",
+    "min": 2.6334502696990967,
+    "max": 3.1957435607910156,
+    "mean": 3.0808040039030797,
+    "std": 0.10682556772321461,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 722
+   },
+   {
+    "index": 4,
+    "name": "observation.state[4]",
+    "min": -1.4048490524291992,
+    "max": 0.4033576548099518,
+    "mean": -0.2786747535065991,
+    "std": 0.42812936477981933,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 722
+   },
+   {
+    "index": 5,
+    "name": "observation.state[5]",
+    "min": -0.7379405498504639,
+    "max": 0.16833984851837158,
+    "mean": -0.23381797262432616,
+    "std": 0.18298256542093705,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 722
+   },
+   {
+    "index": 6,
+    "name": "observation.state[6]",
+    "min": 0.0009541204199194908,
+    "max": 0.040169939398765564,
+    "mean": 0.03228707316233531,
+    "std": 0.0073731653979204415,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 722
+   },
+   {
+    "index": 7,
+    "name": "observation.state[7]",
+    "min": -0.04064805433154106,
+    "max": -0.0009761817054823041,
+    "mean": -0.03274025759592632,
+    "std": 0.008145795123589091,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 722
+   }
+  ]
+ },
+ "action": {
+  "dim": 7,
+  "names_in_metadata": [
+   "actions"
+  ],
+  "per_dim": [
+   {
+    "index": 0,
+    "name": "action[0]",
+    "min": -0.6080357432365417,
+    "max": 0.9241071343421936,
+    "mean": 0.07583102514906696,
+    "std": 0.3057703027056118,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 313
+   },
+   {
+    "index": 1,
+    "name": "action[1]",
+    "min": -0.7285714149475098,
+    "max": 0.8598214387893677,
+    "mean": 0.13501558080412335,
+    "std": 0.4000786341983866,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 309
+   },
+   {
+    "index": 2,
+    "name": "action[2]",
+    "min": -0.9267857074737549,
+    "max": 0.9375,
+    "mean": -0.05123046165044546,
+    "std": 0.4555603533879905,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 398
+   },
+   {
+    "index": 3,
+    "name": "action[3]",
+    "min": -0.05892857164144516,
+    "max": 0.06428571790456772,
+    "mean": -0.0010194894989921488,
+    "std": 0.014540963551768309,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 86
+   },
+   {
+    "index": 4,
+    "name": "action[4]",
+    "min": -0.09749999642372131,
+    "max": 0.14142857491970062,
+    "mean": 0.010533240982692513,
+    "std": 0.04381595971742114,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 177
+   },
+   {
+    "index": 5,
+    "name": "action[5]",
+    "min": -0.1875,
+    "max": 0.08571428805589676,
+    "mean": -0.023654531078816873,
+    "std": 0.04827360246339956,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 183
+   },
+   {
+    "index": 6,
+    "name": "action[6]",
+    "min": -1.0,
+    "max": 1.0,
+    "mean": 0.0332409972299169,
+    "std": 0.9994473653490515,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 2
+   }
+  ]
+ },
+ "episode_length_frames": {
+  "min": 127,
+  "median": 140.0,
+  "max": 179,
+  "mean": 144.4
+ },
+ "missing_keys_in_sample": [],
+ "timestamps": {
+  "episodes_not_strictly_increasing": [],
+  "max_abs_interval_error_s": 1.5258789062555511e-06,
+  "episodes_first_timestamp_nonzero": [],
+  "timestamp_dtype": "float32"
+ },
+ "video_timestamp_audit": {
+  "method": "10 random + first + last frame per episode per camera; frame index = round(t * fps) as in LeRobot's loader; offset = |pts - t|",
+  "tolerance_reference_s": {
+   "lerobot_default_tolerance_s": 0.0001,
+   "half_frame_s": 0.05
+  },
+  "cameras": {
+   "observation.images.image": {
+    "episodes": 5,
+    "frames_sampled": 58,
+    "max_abs_offset_s": 7.629395213371026e-07,
+    "frames_over_lerobot_tolerance_1e-4": 0,
+    "episodes_span_mismatch": 0,
+    "per_episode": [
+     {
+      "n_sampled": 12,
+      "max_abs_s": 3.8146970382513246e-07,
+      "mean_abs_s": 1.0356306745507027e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 807,
+      "video_span_s": 14.3,
+      "table_span_s": 14.3,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     {
+      "n_sampled": 11,
+      "max_abs_s": 3.814696469817136e-07,
+      "mean_abs_s": 1.739371720594301e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 900,
+      "video_span_s": 14.0,
+      "table_span_s": 14.0,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     {
+      "n_sampled": 11,
+      "max_abs_s": 3.814697606685513e-07,
+      "mean_abs_s": 1.0525637993520252e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 1000,
+      "video_span_s": 12.7,
+      "table_span_s": 12.7,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     {
+      "n_sampled": 12,
+      "max_abs_s": 7.629395213371026e-07,
+      "mean_abs_s": 3.0994414620029903e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 1100,
+      "video_span_s": 17.9,
+      "table_span_s": 17.9,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     {
+      "n_sampled": 12,
+      "max_abs_s": 3.814698175119702e-07,
+      "mean_abs_s": 1.649062018789967e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 1200,
+      "video_span_s": 13.3,
+      "table_span_s": 13.3,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     }
+    ]
+   },
+   "observation.images.image2": {
+    "episodes": 5,
+    "frames_sampled": 58,
+    "max_abs_offset_s": 7.629395213371026e-07,
+    "frames_over_lerobot_tolerance_1e-4": 0,
+    "episodes_span_mismatch": 0,
+    "per_episode": [
+     {
+      "n_sampled": 12,
+      "max_abs_s": 3.8146970382513246e-07,
+      "mean_abs_s": 1.0356306745507027e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 807,
+      "video_span_s": 14.3,
+      "table_span_s": 14.3,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     {
+      "n_sampled": 11,
+      "max_abs_s": 3.814696469817136e-07,
+      "mean_abs_s": 1.739371720594301e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 900,
+      "video_span_s": 14.0,
+      "table_span_s": 14.0,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     {
+      "n_sampled": 11,
+      "max_abs_s": 3.814697606685513e-07,
+      "mean_abs_s": 1.0525637993520252e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 1000,
+      "video_span_s": 12.7,
+      "table_span_s": 12.7,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     {
+      "n_sampled": 12,
+      "max_abs_s": 7.629395213371026e-07,
+      "mean_abs_s": 3.0994414620029903e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 1100,
+      "video_span_s": 17.9,
+      "table_span_s": 17.9,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     {
+      "n_sampled": 12,
+      "max_abs_s": 3.814698175119702e-07,
+      "mean_abs_s": 1.649062018789967e-07,
+      "n_over_lerobot_tolerance_1e-4": 0,
+      "episode_index": 1200,
+      "video_span_s": 13.3,
+      "table_span_s": 13.3,
+      "decoded_shape": [
+       3,
+       256,
+       256
+      ]
+     }
+    ]
+   }
+  },
+  "seconds": 0.3
+ },
+ "semantics_evidence": {
+  "corr(action[i], state[i](t+1)-state[i](t)) for i=0..2": [
+   0.9433675518528465,
+   0.9934002230717077,
+   0.9706497476082034
+  ],
+  "corr(action[i], state[i]) for i=0..2": [
+   -0.45399522434398076,
+   0.1963317445945854,
+   0.0004311308906917858
+  ],
+  "slope of \u0394state on action, i=0..2 (state units per action unit)": [
+   0.010780528771181025,
+   0.013006137361432435,
+   0.011711683230938744
+  ],
+  "n_unique_values_per_action_dim (rounded 1e-4)": {
+   "0": 313,
+   "1": 309,
+   "2": 398,
+   "3": 86,
+   "4": 177,
+   "5": 183,
+   "6": 2
+  },
+  "action_dim6_values": [
+   -1.0,
+   1.0
+  ],
+  "state_dims_6_7_range": [
+   [
+    0.0009541204199194908,
+    0.040169939398765564
+   ],
+   [
+    -0.04064805433154106,
+    -0.0009761817054823041
+   ]
+  ],
+  "state6_plus_state7_abs_max": 0.012784510850906372
+ },
+ "timing_s": {
+  "load": 0.0,
+  "video_audit": 0.3
+ },
+ "figures": [
+  "reports/figures/dataset/ep807_frames.png",
+  "reports/figures/dataset/ep807_state.png",
+  "reports/figures/dataset/ep807_action.png",
+  "reports/figures/dataset/ep807_action_vs_dstate.png"
+ ]
+}

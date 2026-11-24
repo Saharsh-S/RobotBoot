@@ -1,0 +1,1050 @@
+{
+ "IlyaGusev/so101_pick_gum": {
+  "sha": "82136b23ac2a6bbb9927baca8e79ae98da53db79",
+  "created": "2026-10-05",
+  "last_modified": "2026-10-09",
+  "license": [
+   "apache-2.0"
+  ],
+  "size_gb": 1.114,
+  "video_gb": 1.112,
+  "codebase_version": "v3.0",
+  "robot_type": "so_follower",
+  "info_total_episodes": 155,
+  "info_total_frames": 27147,
+  "fps": 20,
+  "info_total_tasks": 1,
+  "features": {
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.images.wrist": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   },
+   "observation.images.overhead": {
+    "dtype": "video",
+    "shape": [
+     1080,
+     1120,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   }
+  },
+  "cameras": {
+   "observation.images.wrist": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "av1",
+    "fps": 20
+   },
+   "observation.images.overhead": {
+    "hw": [
+     1080,
+     1120
+    ],
+    "codec": "av1",
+    "fps": 20
+   }
+  },
+  "tasks": [
+   "Pick up the gum brick and move it to the box"
+  ],
+  "episodes_meta": {
+   "rows": 155,
+   "unique_episode_index": 155,
+   "duplicated_index_rows": 0,
+   "length_frames": {
+    "min": 85,
+    "median": 147.0,
+    "max": 380
+   }
+  }
+ },
+ "RoboColosseum/so101-upright-bottle": {
+  "sha": "de1f89d27d556f6dd3c943f568c7158c3c5822ad",
+  "created": "2026-10-16",
+  "last_modified": "2026-10-16",
+  "license": [
+   "apache-2.0"
+  ],
+  "size_gb": 0.344,
+  "video_gb": 0.336,
+  "codebase_version": "v3.0",
+  "robot_type": "so_follower",
+  "info_total_episodes": 100,
+  "info_total_frames": 35934,
+  "fps": 30,
+  "info_total_tasks": 1,
+  "features": {
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.images.front": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   },
+   "observation.images.wrist": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   }
+  },
+  "cameras": {
+   "observation.images.front": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "h264",
+    "fps": 30
+   },
+   "observation.images.wrist": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "h264",
+    "fps": 30
+   }
+  },
+  "tasks": [
+   "Pick up the fallen juice bottle and stand it upright on the table."
+  ],
+  "episodes_meta": {
+   "rows": 100,
+   "unique_episode_index": 100,
+   "duplicated_index_rows": 0,
+   "length_frames": {
+    "min": 291,
+    "median": 357.0,
+    "max": 452
+   }
+  }
+ },
+ "RoboColosseum/so101-stack-cubes": {
+  "sha": "14dfe1059c1c3be29244612d0f1eb0a03aa78a98",
+  "created": "2026-10-16",
+  "last_modified": "2026-10-16",
+  "license": [
+   "apache-2.0"
+  ],
+  "size_gb": 0.215,
+  "video_gb": 0.207,
+  "codebase_version": "v3.0",
+  "robot_type": "so_follower",
+  "info_total_episodes": 100,
+  "info_total_frames": 41359,
+  "fps": 30,
+  "info_total_tasks": 1,
+  "features": {
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.images.front": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   },
+   "observation.images.wrist": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   }
+  },
+  "cameras": {
+   "observation.images.front": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "h264",
+    "fps": 30
+   },
+   "observation.images.wrist": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "h264",
+    "fps": 30
+   }
+  },
+  "tasks": [
+   "Stack the blue cube on the red cube, then stack the white cube on the blue cube."
+  ],
+  "episodes_meta": {
+   "rows": 100,
+   "unique_episode_index": 100,
+   "duplicated_index_rows": 0,
+   "length_frames": {
+    "min": 313,
+    "median": 395.5,
+    "max": 655
+   }
+  }
+ },
+ "Jiamo0912/so101-stack-cubes": {
+  "gated": "auto",
+  "sha": "fc2a2877b9937afc419e1115f152baab17b30042",
+  "note": "gated: metadata needs approved access"
+ },
+ "DecisionFacts/Physical_AI_SO101_Pipe_And_Joint_Sorting_Task": {
+  "sha": "a80e8e7f78873eb00b34bfdeace971f186b7f39b",
+  "created": "2026-10-15",
+  "last_modified": "2026-11-22",
+  "license": [
+   "cc-by-nc-4.0"
+  ],
+  "size_gb": 4.871,
+  "video_gb": 4.852,
+  "codebase_version": "v3.0",
+  "robot_type": "so_follower",
+  "info_total_episodes": 141,
+  "info_total_frames": 239473,
+  "fps": 30,
+  "info_total_tasks": 1,
+  "features": {
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.images.cam_front": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   },
+   "observation.images.cam_top": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   }
+  },
+  "cameras": {
+   "observation.images.cam_front": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "av1",
+    "fps": 30
+   },
+   "observation.images.cam_top": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "av1",
+    "fps": 30
+   }
+  },
+  "tasks": [
+   "Pick up and sort mixed pile of plumbing/hardware pieces into three category bins."
+  ],
+  "episodes_meta": {
+   "rows": 141,
+   "unique_episode_index": 141,
+   "duplicated_index_rows": 0,
+   "length_frames": {
+    "min": 1478,
+    "median": 1719.0,
+    "max": 1794
+   }
+  }
+ },
+ "kmg0620/so101_bomb_pick_place_v1": {
+  "sha": "309fb9563024bbf6da9c86418f90016c60ebe865",
+  "created": "2026-03-19",
+  "last_modified": "2026-03-26",
+  "license": [
+   "apache-2.0"
+  ],
+  "size_gb": 1.596,
+  "video_gb": 1.55,
+  "codebase_version": "v3.0",
+  "robot_type": "so_follower",
+  "info_total_episodes": 103,
+  "info_total_frames": 57211,
+  "fps": 30,
+  "info_total_tasks": 1,
+  "features": {
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.images.wrist": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   },
+   "observation.images.overhead": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   }
+  },
+  "cameras": {
+   "observation.images.wrist": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "av1",
+    "fps": 30
+   },
+   "observation.images.overhead": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "av1",
+    "fps": 30
+   }
+  },
+  "tasks": [
+   "Pick up the sky blue battery and place it in the box"
+  ],
+  "episodes_meta": {
+   "rows": 172,
+   "unique_episode_index": 150,
+   "duplicated_index_rows": 22,
+   "length_frames": {
+    "min": 329,
+    "median": 511.0,
+    "max": 854
+   }
+  }
+ },
+ "lerobot/svla_so100_stacking": {
+  "sha": "933bcc61148b1b560d1a13753b47eac54a085561",
+  "created": "2025-05-20",
+  "last_modified": "2026-07-16",
+  "license": [
+   "apache-2.0"
+  ],
+  "size_gb": 0.591,
+  "video_gb": 0.59,
+  "codebase_version": "v3.0",
+  "robot_type": "so100",
+  "info_total_episodes": 56,
+  "info_total_frames": 22956,
+  "fps": 30,
+  "info_total_tasks": 1,
+  "features": {
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "main_shoulder_pan",
+     "main_shoulder_lift",
+     "main_elbow_flex",
+     "main_wrist_flex",
+     "main_wrist_roll",
+     "main_gripper"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "main_shoulder_pan",
+     "main_shoulder_lift",
+     "main_elbow_flex",
+     "main_wrist_flex",
+     "main_wrist_roll",
+     "main_gripper"
+    ]
+   },
+   "observation.images.top": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   },
+   "observation.images.wrist": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   }
+  },
+  "cameras": {
+   "observation.images.top": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "av1",
+    "fps": 30.0
+   },
+   "observation.images.wrist": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "av1",
+    "fps": 30.0
+   }
+  },
+  "tasks": [
+   "Put the red cube on top of the blue cube."
+  ],
+  "episodes_meta": {
+   "rows": 56,
+   "unique_episode_index": 56,
+   "duplicated_index_rows": 0,
+   "length_frames": {
+    "min": 1,
+    "median": 430.0,
+    "max": 577
+   }
+  }
+ },
+ "lerobot/svla_so101_pickplace": {
+  "sha": "f641879e22172be7e8161d5e6c1503c2d2feb657",
+  "created": "2025-05-23",
+  "last_modified": "2025-09-27",
+  "license": [
+   "apache-2.0"
+  ],
+  "size_gb": 0.086,
+  "video_gb": 0.086,
+  "codebase_version": "v3.0",
+  "robot_type": "so100_follower",
+  "info_total_episodes": 50,
+  "info_total_frames": 11939,
+  "fps": 30,
+  "info_total_tasks": 1,
+  "features": {
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     6
+    ],
+    "names": [
+     "shoulder_pan.pos",
+     "shoulder_lift.pos",
+     "elbow_flex.pos",
+     "wrist_flex.pos",
+     "wrist_roll.pos",
+     "gripper.pos"
+    ]
+   },
+   "observation.images.up": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   },
+   "observation.images.side": {
+    "dtype": "video",
+    "shape": [
+     480,
+     640,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channels"
+    ]
+   }
+  },
+  "cameras": {
+   "observation.images.up": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "av1",
+    "fps": 30
+   },
+   "observation.images.side": {
+    "hw": [
+     480,
+     640
+    ],
+    "codec": "av1",
+    "fps": 30
+   }
+  },
+  "tasks": [
+   "pink lego brick into the transparent box"
+  ],
+  "episodes_meta": {
+   "rows": 50,
+   "unique_episode_index": 50,
+   "duplicated_index_rows": 0,
+   "length_frames": {
+    "min": 183,
+    "median": 230.5,
+    "max": 306
+   }
+  }
+ },
+ "HuggingFaceVLA/smol-libero": {
+  "sha": "24b61cce80e40919ab5fd8f221708947634ab42c",
+  "created": "2025-08-28",
+  "last_modified": "2025-09-08",
+  "license": [
+   "apache-2.0"
+  ],
+  "size_gb": 1.781,
+  "video_gb": 0.0,
+  "codebase_version": "v2.1",
+  "robot_type": null,
+  "info_total_episodes": 50,
+  "info_total_frames": 13021,
+  "fps": 20,
+  "info_total_tasks": 1,
+  "features": {
+   "observation.images.image": {
+    "dtype": "image",
+    "shape": [
+     256,
+     256,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channel"
+    ]
+   },
+   "observation.images.image2": {
+    "dtype": "image",
+    "shape": [
+     256,
+     256,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channel"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     8
+    ],
+    "names": [
+     "x",
+     "y",
+     "z",
+     "roll",
+     "pitch",
+     "yaw",
+     "gripper",
+     "gripper"
+    ]
+   },
+   "observation.state.joint": {
+    "dtype": "float32",
+    "shape": [
+     7
+    ],
+    "names": [
+     "joint_1",
+     "joint_2",
+     "joint_3",
+     "joint_4",
+     "joint_5",
+     "joint_6",
+     "joint_7"
+    ]
+   },
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     7
+    ],
+    "names": [
+     "x",
+     "y",
+     "z",
+     "roll",
+     "pitch",
+     "yaw",
+     "gripper"
+    ]
+   }
+  },
+  "cameras": {},
+  "tasks_error": "RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b053dcc-7abd03320ca357d316171b0d;fe7830b6-0ee6-48e9-bf07-90b4c2b75334)\n\nEntry Not Found for url: https://huggingface.co/datasets/Huggin"
+ },
+ "lerobot/libero": {
+  "sha": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+  "created": "2026-01-16",
+  "last_modified": "2026-06-08",
+  "license": [
+   "apache-2.0"
+  ],
+  "size_gb": 1.936,
+  "video_gb": 1.915,
+  "codebase_version": "v3.0",
+  "robot_type": "panda",
+  "info_total_episodes": 1693,
+  "info_total_frames": 273465,
+  "fps": 10.0,
+  "info_total_tasks": 40,
+  "features": {
+   "observation.images.image": {
+    "dtype": "video",
+    "shape": [
+     256,
+     256,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channel"
+    ]
+   },
+   "observation.images.image2": {
+    "dtype": "video",
+    "shape": [
+     256,
+     256,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channel"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     8
+    ],
+    "names": [
+     "state"
+    ]
+   },
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     7
+    ],
+    "names": [
+     "actions"
+    ]
+   }
+  },
+  "cameras": {
+   "observation.images.image": {
+    "hw": [
+     256,
+     256
+    ],
+    "codec": "av1",
+    "fps": 10
+   },
+   "observation.images.image2": {
+    "hw": [
+     256,
+     256
+    ],
+    "codec": "av1",
+    "fps": 10
+   }
+  },
+  "tasks": [
+   "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "put the yellow and white mug in the microwave and close it",
+   "turn on the stove and put the moka pot on it",
+   "put both the alphabet soup and the cream cheese box in the basket",
+   "put both the alphabet soup and the tomato sauce in the basket",
+   "put both moka pots on the stove",
+   "put both the cream cheese box and the butter in the basket",
+   "put the black bowl in the bottom drawer of the cabinet and close it",
+   "pick up the book and place it in the back compartment of the caddy",
+   "put the bowl on the plate",
+   "put the wine bottle on the rack",
+   "open the top drawer and put the bowl inside",
+   "put the cream cheese in the bowl",
+   "put the wine bottle on top of the cabinet",
+   "push the plate to the front of the stove",
+   "turn on the stove",
+   "put the bowl on the stove",
+   "put the bowl on top of the cabinet",
+   "open the middle drawer of the cabinet",
+   "pick up the orange juice and place it in the basket",
+   "pick up the ketchup and place it in the basket",
+   "pick up the cream cheese and place it in the basket",
+   "pick up the bbq sauce and place it in the basket",
+   "pick up the alphabet soup and place it in the basket",
+   "pick up the milk and place it in the basket",
+   "pick up the salad dressing and place it in the basket",
+   "pick up the butter and place it in the basket",
+   "pick up the tomato sauce and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket",
+   "pick up the black bowl next to the cookie box and place it on the plate",
+   "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "pick up the black bowl on the ramekin and place it on the plate",
+   "pick up the black bowl on the stove and place it on the plate",
+   "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "pick up the black bowl on the cookie box and place it on the plate",
+   "pick up the black bowl next to the plate and place it on the plate",
+   "pick up the black bowl next to the ramekin and place it on the plate",
+   "pick up the black bowl from table center and place it on the plate",
+   "pick up the black bowl on the wooden cabinet and place it on the plate"
+  ],
+  "episodes_meta": {
+   "rows": 1693,
+   "unique_episode_index": 1693,
+   "duplicated_index_rows": 0,
+   "length_frames": {
+    "min": 75,
+    "median": 140.0,
+    "max": 505
+   }
+  }
+ },
+ "lerobot/libero_object_image": {
+  "sha": "e1e080d7df1d0a359dff5c86c222e047549f447f",
+  "created": "2025-02-27",
+  "last_modified": "2026-03-09",
+  "license": [
+   "apache-2.0"
+  ],
+  "size_gb": 9.25,
+  "video_gb": 0.0,
+  "codebase_version": "v3.0",
+  "robot_type": "panda",
+  "info_total_episodes": 454,
+  "info_total_frames": 66984,
+  "fps": 10,
+  "info_total_tasks": 10,
+  "features": {
+   "observation.images.image": {
+    "dtype": "image",
+    "shape": [
+     256,
+     256,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channel"
+    ]
+   },
+   "observation.images.wrist_image": {
+    "dtype": "image",
+    "shape": [
+     256,
+     256,
+     3
+    ],
+    "names": [
+     "height",
+     "width",
+     "channel"
+    ]
+   },
+   "observation.state": {
+    "dtype": "float32",
+    "shape": [
+     8
+    ],
+    "names": [
+     "x",
+     "y",
+     "z",
+     "rx",
+     "ry",
+     "rz",
+     "rw",
+     "gripper"
+    ]
+   },
+   "action": {
+    "dtype": "float32",
+    "shape": [
+     7
+    ],
+    "names": [
+     "x",
+     "y",
+     "z",
+     "roll",
+     "pitch",
+     "yaw",
+     "gripper"
+    ]
+   }
+  },
+  "cameras": {},
+  "tasks": [
+   "pick up the orange juice and place it in the basket",
+   "pick up the ketchup and place it in the basket",
+   "pick up the cream cheese and place it in the basket",
+   "pick up the bbq sauce and place it in the basket",
+   "pick up the alphabet soup and place it in the basket",
+   "pick up the milk and place it in the basket",
+   "pick up the salad dressing and place it in the basket",
+   "pick up the butter and place it in the basket",
+   "pick up the tomato sauce and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket"
+  ],
+  "episodes_meta": {
+   "rows": 454,
+   "unique_episode_index": 454,
+   "duplicated_index_rows": 0,
+   "length_frames": {
+    "min": 114,
+    "median": 146.0,
+    "max": 254
+   }
+  }
+ }
+}

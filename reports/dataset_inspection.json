@@ -1,0 +1,364 @@
+{
+ "label": "measured",
+ "dataset": {
+  "repo_id": "lerobot/libero",
+  "revision": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+  "codebase_version": "v3.0"
+ },
+ "episodes_requested": 454,
+ "episodes_loaded": 454,
+ "episodes_missing": [],
+ "frames": 66984,
+ "fps": 10.0,
+ "tasks": {
+  "20": {
+   "text": "pick up the orange juice and place it in the basket",
+   "episodes": 45
+  },
+  "21": {
+   "text": "pick up the ketchup and place it in the basket",
+   "episodes": 45
+  },
+  "22": {
+   "text": "pick up the cream cheese and place it in the basket",
+   "episodes": 45
+  },
+  "23": {
+   "text": "pick up the bbq sauce and place it in the basket",
+   "episodes": 46
+  },
+  "24": {
+   "text": "pick up the alphabet soup and place it in the basket",
+   "episodes": 44
+  },
+  "25": {
+   "text": "pick up the milk and place it in the basket",
+   "episodes": 45
+  },
+  "26": {
+   "text": "pick up the salad dressing and place it in the basket",
+   "episodes": 47
+  },
+  "27": {
+   "text": "pick up the butter and place it in the basket",
+   "episodes": 45
+  },
+  "28": {
+   "text": "pick up the tomato sauce and place it in the basket",
+   "episodes": 42
+  },
+  "29": {
+   "text": "pick up the chocolate pudding and place it in the basket",
+   "episodes": 50
+  }
+ },
+ "cameras": {
+  "observation.images.image": {
+   "shape_hwc": [
+    256,
+    256,
+    3
+   ],
+   "codec": "av1"
+  },
+  "observation.images.image2": {
+   "shape_hwc": [
+    256,
+    256,
+    3
+   ],
+   "codec": "av1"
+  }
+ },
+ "state": {
+  "dim": 8,
+  "names_in_metadata": [
+   "state"
+  ],
+  "per_dim": [
+   {
+    "index": 0,
+    "name": "observation.state[0]",
+    "min": -0.1765444278717041,
+    "max": 0.14580604434013367,
+    "mean": -0.029990378529160096,
+    "std": 0.06694907687319084,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 66946
+   },
+   {
+    "index": 1,
+    "name": "observation.state[1]",
+    "min": -0.29457300901412964,
+    "max": 0.33216384053230286,
+    "mean": -0.007947121239082193,
+    "std": 0.17608516129648916,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 66891
+   },
+   {
+    "index": 2,
+    "name": "observation.state[2]",
+    "min": 0.008128180168569088,
+    "max": 0.3857804834842682,
+    "mean": 0.2029340043596824,
+    "std": 0.0780707998263738,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 66773
+   },
+   {
+    "index": 3,
+    "name": "observation.state[3]",
+    "min": 2.2890501022338867,
+    "max": 3.4003844261169434,
+    "mean": 3.1086098407988594,
+    "std": 0.08684873589011684,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 63939
+   },
+   {
+    "index": 4,
+    "name": "observation.state[4]",
+    "min": -1.883241891860962,
+    "max": 0.7954911589622498,
+    "mean": -0.21404782424724406,
+    "std": 0.3354058725305669,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 66954
+   },
+   {
+    "index": 5,
+    "name": "observation.state[5]",
+    "min": -1.0600427389144897,
+    "max": 0.6642207503318787,
+    "mean": -0.11307032710976747,
+    "std": 0.20728470498763324,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 66939
+   },
+   {
+    "index": 6,
+    "name": "observation.state[6]",
+    "min": 0.0006495157140307128,
+    "max": 0.04104341194033623,
+    "mean": 0.029380400641983478,
+    "std": 0.00956578320629796,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 65668
+   },
+   {
+    "index": 7,
+    "name": "observation.state[7]",
+    "min": -0.041782498359680176,
+    "max": -0.00018117300351150334,
+    "mean": -0.030556620748909295,
+    "std": 0.009197499010363711,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 65444
+   }
+  ]
+ },
+ "action": {
+  "dim": 7,
+  "names_in_metadata": [
+   "actions"
+  ],
+  "per_dim": [
+   {
+    "index": 0,
+    "name": "action[0]",
+    "min": -0.8839285969734192,
+    "max": 0.9375,
+    "mean": 0.07096490792192718,
+    "std": 0.26811901797249654,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 641
+   },
+   {
+    "index": 1,
+    "name": "action[1]",
+    "min": -0.9375,
+    "max": 0.8919642567634583,
+    "mean": 0.1349888986839987,
+    "std": 0.4384443839406814,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 684
+   },
+   {
+    "index": 2,
+    "name": "action[2]",
+    "min": -0.9375,
+    "max": 0.9375,
+    "mean": -0.046013733509505564,
+    "std": 0.44751172593516453,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 701
+   },
+   {
+    "index": 3,
+    "name": "action[3]",
+    "min": -0.15000000596046448,
+    "max": 0.17678570747375488,
+    "mean": 0.0012352043557581622,
+    "std": 0.024448219999729223,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 275
+   },
+   {
+    "index": 4,
+    "name": "action[4]",
+    "min": -0.29035714268684387,
+    "max": 0.35035714507102966,
+    "mean": 0.006998803557941981,
+    "std": 0.04936209148786636,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 427
+   },
+   {
+    "index": 5,
+    "name": "action[5]",
+    "min": -0.32892856001853943,
+    "max": 0.1810714304447174,
+    "mean": -0.015027527910216328,
+    "std": 0.04210349609429796,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 419
+   },
+   {
+    "index": 6,
+    "name": "action[6]",
+    "min": -1.0,
+    "max": 1.0,
+    "mean": 0.07142004060671205,
+    "std": 0.9974463282802418,
+    "nan": 0,
+    "inf": 0,
+    "n_unique": 2
+   }
+  ]
+ },
+ "episode_length_frames": {
+  "min": 114,
+  "median": 146.0,
+  "max": 254,
+  "mean": 147.5418502202643
+ },
+ "missing_keys_in_sample": [],
+ "timestamps": {
+  "episodes_not_strictly_increasing": [],
+  "max_abs_interval_error_s": 1.5258789062555511e-06,
+  "episodes_first_timestamp_nonzero": [],
+  "timestamp_dtype": "float32"
+ },
+ "video_timestamp_audit": {
+  "method": "10 random + first + last frame per episode per camera; frame index = round(t * fps) as in LeRobot's loader; offset = |pts - t|",
+  "tolerance_reference_s": {
+   "lerobot_default_tolerance_s": 0.0001,
+   "half_frame_s": 0.05
+  },
+  "cameras": {
+   "observation.images.image": {
+    "episodes": 454,
+    "frames_sampled": 5378,
+    "max_abs_offset_s": 7.629396350239404e-07,
+    "frames_over_lerobot_tolerance_1e-4": 0,
+    "episodes_span_mismatch": 0
+   },
+   "observation.images.image2": {
+    "episodes": 454,
+    "frames_sampled": 5378,
+    "max_abs_offset_s": 7.629396350239404e-07,
+    "frames_over_lerobot_tolerance_1e-4": 0,
+    "episodes_span_mismatch": 0
+   }
+  },
+  "seconds": 21.9
+ },
+ "semantics_evidence": {
+  "mean \u0394(state6-state7) over next 5 frames | action6=+1": -0.002057080565547086,
+  "mean \u0394(state6-state7) over next 5 frames | action6=-1": 0.0020012726610985953,
+  "corr(action[i], state[i](t+1)-state[i](t)) for i=0..2": [
+   0.9290680587686349,
+   0.9919553592177025,
+   0.9710960105951045
+  ],
+  "corr(action[i], state[i]) for i=0..2": [
+   -0.3082497952710452,
+   0.18558521108021947,
+   -0.02035239498344942
+  ],
+  "slope of \u0394state on action, i=0..2 (state units per action unit)": [
+   0.01047886047252905,
+   0.012981472645731807,
+   0.011910829437630962
+  ],
+  "n_unique_values_per_action_dim (rounded 1e-4)": {
+   "0": 641,
+   "1": 684,
+   "2": 701,
+   "3": 275,
+   "4": 427,
+   "5": 419,
+   "6": 2
+  },
+  "action_dim6_values": [
+   -1.0,
+   1.0
+  ],
+  "state_dims_6_7_range": [
+   [
+    0.0006495157140307128,
+    0.04104341194033623
+   ],
+   [
+    -0.041782498359680176,
+    -0.00018117300351150334
+   ]
+  ],
+  "state6_plus_state7_abs_max": 0.03464984009042382
+ },
+ "timing_s": {
+  "load": 10.1,
+  "video_audit": 21.9
+ },
+ "figures": [
+  "reports/figures/dataset/ep807_frames.png",
+  "reports/figures/dataset/ep807_state.png",
+  "reports/figures/dataset/ep807_action.png",
+  "reports/figures/dataset/ep807_action_vs_dstate.png",
+  "reports/figures/dataset/ep1000_frames.png",
+  "reports/figures/dataset/ep1000_state.png",
+  "reports/figures/dataset/ep1000_action.png",
+  "reports/figures/dataset/ep1000_action_vs_dstate.png",
+  "reports/figures/dataset/ep1200_frames.png",
+  "reports/figures/dataset/ep1200_state.png",
+  "reports/figures/dataset/ep1200_action.png",
+  "reports/figures/dataset/ep1200_action_vs_dstate.png"
+ ],
+ "task_token_counts_smolvla_tokenizer": {
+  "20": 12,
+  "21": 13,
+  "22": 12,
+  "23": 13,
+  "24": 12,
+  "25": 11,
+  "26": 12,
+  "27": 11,
+  "28": 12,
+  "29": 12
+ }
+}

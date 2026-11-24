@@ -1,0 +1,23 @@
+# Dataset chosen in Spec 02 (Option B: simulation-backed). Pinned to an exact Hub commit.
+repo_id: lerobot/libero
+revision: a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4   # Hub lastModified 2026-06-08
+codebase_version: v3.0
+license: apache-2.0
+
+# We use ONE suite: LIBERO-Object (10 pick-and-place tasks, "pick up the X and place it in the basket").
+# The repo holds 4 suites (40 tasks); task_index -> suite was identified from task text and contiguous
+# episode ranges (reports/dataset_inspection.json, PROJECT_STATUS decision 14).
+suite: libero_object
+task_indices: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+episodes: {first: 807, last: 1260, count: 454}
+
+# Simulator used for rollouts (Spec 05+, Linux/Kaggle only). LeRobot config: lerobot/envs/configs.py
+# LiberoEnvConfig(task="libero_object"); max steps 280 (lerobot/sim/integrations/libero.py:136).
+sim:
+  env_type: libero
+  task: libero_object
+
+# Camera mapping to SmolVLA slots (docs/dataset_schema.md)
+rename_map:
+  observation.images.image: observation.images.camera1    # agentview (third person)
+  observation.images.image2: observation.images.camera2   # robot0_eye_in_hand (wrist)
