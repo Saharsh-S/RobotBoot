@@ -1192,6 +1192,7 @@ source = { editable = "." }
 dependencies = [
     { name = "lerobot", extra = ["dataset", "smolvla"] },
     { name = "matplotlib" },
+    { name = "pydantic" },
 ]
 
 [package.dev-dependencies]
@@ -1203,6 +1204,7 @@ dev = [
 requires-dist = [
     { name = "lerobot", extras = ["smolvla", "dataset"], specifier = "==0.7.0" },
     { name = "matplotlib" },
+    { name = "pydantic", specifier = ">=2.14,<3" },
 ]
 
 [package.metadata.requires-dev]

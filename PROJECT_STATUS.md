@@ -1,6 +1,6 @@
 # PROJECT_STATUS — RobotBoot
 
-_Last updated: 2026-11-24 (Spec 03 done, awaiting approval)_
+_Last updated: 2026-11-24 (Spec 04 done, awaiting approval)_
 
 Every number in this file is labeled **[measured]**, **[estimated]** or **[illustrative]**.
 
@@ -13,8 +13,8 @@ Every number in this file is labeled **[measured]**, **[estimated]** or **[illus
 | 00 | Rules, context, plan | Approved | 2026-11-24 | in chat |
 | 01 | Environment and model check | Approved | 2026-11-24 | in chat; `learning/spec01_environment_and_model/` |
 | 02 | Dataset selection (A/B decision) | Approved (Option B: LIBERO-Object) | 2026-11-24 | in chat; `learning/spec02_dataset_selection/` |
-| 03 | Ingestion, validation, frozen splits | Awaiting approval | 2026-11-24 | `reports/validation_summary.md`; `learning/spec03_validation_and_splits/` |
-| 04 | Robot config and compatibility | Not started | | |
+| 03 | Ingestion, validation, frozen splits | Approved | 2026-11-24 | `reports/validation_summary.md`; `learning/spec03_validation_and_splits/` |
+| 04 | Robot config and compatibility | Awaiting approval | 2026-11-24 | `reports/compat_libero_panda.md`, `reports/compat_so101_follower.md`; `learning/spec04_embodiment_and_compatibility/` |
 | 05 | Baseline evaluation | Not started | | |
 | 06 | Fine-tune | Not started | | |
 | 07 | Demo-count experiment | Not started | | |
@@ -54,6 +54,7 @@ Source of truth: `uv.lock`; snapshot in `docs/env_versions.txt` [measured].
 | datasets / pyarrow | 5.2.0 / 26.0.1 (added Spec 02) |
 | ffmpeg | 9.1 (system) |
 | pytest | 9.2.0 |
+| pydantic | 2.14.4 (already a LeRobot dependency; declared explicitly in Spec 04, no lock version change) |
 
 ## 4. Model and dataset revisions
 
@@ -89,6 +90,12 @@ Source of truth: `uv.lock`; snapshot in `docs/env_versions.txt` [measured].
 | 19 | 03 | Video sync checks **every** frame of both cameras (133,968), not a sample | Takes ~70 s on the M1 [measured] |
 | 20 | 03 | **Frozen split:** per task 5 test + 3 val, rest train; seed 0; split by episode (no session metadata in LIBERO); near-duplicate groups kept in one split; ERROR episodes excluded. Result 374 / 30 / 50 | Per-task stratification matches the per-task demo-count experiment. **Max feasible demo count = 34 per task** (task 28 has 34 train episodes) |
 | 21 | 03 | Warned episodes (W03 retries, W04 z-saturation) stay in train/val/test | Warnings are review items, not defects; frame strips show W03 = re-grasp retries, W04 = teleop device saturating at 0.9375 |
+| 22 | 04 | **1 dataset frame = 1 LIBERO control step at 20 Hz**; the `fps: 10` label is a converter artifact. Execute one predicted action per sim step; a 50-action chunk = 2.5 s of sim time | Data = OpenVLA's step-by-step replay with no-ops removed (500 → 454 LIBERO-Object demos = our count, arXiv 2406.09246); 0 no-op frames measured; openpi converter writes `fps=10`; LeRobot sim `fps=20` "must match robosuite's control_freq" (`envs/configs.py:470`); longest demo 254 frames = LeRobot's "254 steps" (`libero.py:136`) |
+| 23 | 04 | Robot configs carry provenance per value (documented / measured / unknown); unknown values must be empty; checks on unknowns return UNKNOWN | Spec 04 pitfall: never report PASS on missing information |
+| 24 | 04 | Verdict per use case: fine-tune on this dataset / zero-shot pretrained / deploy on robot | One robot can be fine-tunable but not zero-shot usable (Robot A), or match the model prior but not the data (Robot B) |
+| 25 | 04 | Robot B = SO-101 follower (`IlyaGusev/so101_pick_gum` metadata + LeRobot `so_follower` source) | Documented LeRobot arm and SmolVLA's pretraining family: shows a robot that fits the model but not our data |
+| 26 | 04 | Spec 06 must declare true policy features via `robotboot/embodiment/adapter.py` (state (8,), action (7,), camera1/2) | `make_policy` keeps the checkpoint's input features (state (6,)), so saved configs would misdescribe the robot (`factory.py:338-341`, measured) |
+| 27 | 04 | Panda joint limits and finger limits marked unknown | The sim arm's limits live in robosuite's model (not installed); hardware datasheet values would not prove the sim's |
 
 ## 6. Open issues
 
@@ -97,23 +104,26 @@ Source of truth: `uv.lock`; snapshot in `docs/env_versions.txt` [measured].
 | 1 | Spec 00 | Storage: internal disk has 13 GiB free; ANOUSHKA drive has 2.3 GiB free and is exFAT. Env + checkpoint + backbone ≈ 5–7 GB [estimated] | Resolved 2026-11-24: ANOUSHKA now 39 GiB free [measured, `df -h`] |
 | 2 | Spec 00 | No CUDA; 8 GiB RAM already swapping. Training in Specs 06–07 will run on Kaggle; step budget set from the Spec 06 smoke-test timing | Decided (Kaggle); limits to verify |
 | 3 | Spec 01 | **Checkpoint ships no normalization stats for `observation.state`/`action`** (only `so100*.buffer.action.*`), so normalize/unnormalize are silent no-ops; outputs are not in joint units | Open: decide stats source in Spec 05/06 (train-split stats); see `docs/model_io.md#normalization` |
-| 4 | Spec 01 | Camera slot semantics (`camera1..3` = which views?) not documented in the checkpoint | Open: resolve in Spec 02/04 |
+| 4 | Spec 01 | Camera slot semantics (`camera1..3` = which views?) not documented in the checkpoint | Decided (Spec 04): third-person → camera1, wrist → camera2, following the LeRobot v0.7.0 SmolVLA docs example; the checkpoint still does not document it |
 | 5 | Spec 01 | Instructions over 48 tokens are truncated silently | Resolved for LIBERO-Object: 11–13 tokens (Spec 02) |
 | 6 | Spec 01 | Inference ≈1.15 s per 50-step chunk on MPS; at 30 fps a chunk covers 1.67 s | Note for Spec 05 compute and 08B |
 | 7 | Spec 02 | **exFAT drive breaks LeRobot datasets**: macOS writes a `._<name>` twin (stores `com.apple.provenance`) next to every file; LeRobot globs `*/*.parquet` (`datasets/io_utils.py:76`) and Python's pathlib glob matches these hidden files [measured on ANOUSHKA] | Resolved: storage moved to the internal disk (decision 13). User may delete the old copies on ANOUSHKA |
 | 8 | Spec 02 | PyAV bundles its own ffmpeg libs (libavdevice 61) while TorchCodec uses Homebrew ffmpeg 9.1 (libavdevice 63); macOS warns of duplicate classes when both load | Monitored: TorchCodec decoded 10,756 sampled frames + all plotted frames without error [measured]; warning persists |
 | 9 | Spec 02 | No candidate with ≥70 episodes from the SmolVLA authors | Resolved by decision 14 |
-| 10 | Spec 02 | Dataset labeled 10 fps; LeRobot's LIBERO sim steps at 20 Hz. Evidence says 1 frame = 1 sim step (max demo 254 frames = "longest training demo has 254 steps", `libero.py:136`) | Open: resolve in Spec 04 |
+| 10 | Spec 02 | Dataset labeled 10 fps; LeRobot's LIBERO sim steps at 20 Hz | Resolved (Spec 04, decision 22): 1 frame = 1 control step |
 | 11 | Spec 02 | Sim flips images (`libero.py:58`); dataset frames look upright. Same orientation as sim? | Open: check when the sim runs (Kaggle, Spec 05) |
 | 12 | Spec 02 | LIBERO rollouts need Linux (LeRobot docs); headless rendering on Kaggle unverified | Open: Spec 05 |
 | 13 | Spec 02 | `meta/stats.json` covers all 1,693 episodes (incl. future test episodes) | Rule: compute normalization stats from the train split only (Spec 05/06) |
 | 14 | Spec 03 | 109 episodes hold an action dim (mostly z) at the device max 0.9375 for ≥ 1 s (W04); 4.6 % of all frames sit exactly at 0.9375 | Kept. Note for Spec 06: the policy will learn saturated z commands |
 | 15 | Spec 03 | No session metadata: consecutive demos may be correlated, so test leakage via "similar" (not duplicate) demos cannot be ruled out. Nearest-neighbour check found no near-duplicates (min distance 0.34 vs median 0.535) | Documented residual risk |
 | 16 | Spec 03 | Validation checks timing/decodability, not image content (black/frozen/occluded frames) | Known limit; frame strips spot-checked |
+| 17 | Spec 04 | **Zero-shot SmolVLA on LIBERO is structurally invalid**: delta-eef actions vs the joint-position prior (M7), and LIBERO's gripper is action column 6, which the pretrained head outputs as ~0.01 (padding slot) [measured] | Spec 05 baseline must report this as expected, not as a surprise |
+| 18 | Spec 04 | State/action ordering cannot be confirmed from the dataset (placeholder names); config uses LeRobot's `conventions()` names | Human review (R3a/R3b UNKNOWN) |
+| 19 | Spec 04 | Pretrained action units unknown (M8) | Normalize with train-split stats (Spec 05/06) |
 
 ## 7. Not yet demonstrated
 
-- Inference on real dataset frames; action values in physical units (normalization still open).
+- Action values in physical units (normalization still open). Inference on real frames ran in Spec 04 (shapes only).
 - LIBERO simulation running anywhere (Mac can't; Kaggle untested).
 - Any training, evaluation metric or task success.
 
@@ -132,3 +142,6 @@ _Only measured numbers, each with the file it came from._
 | Video sync, all frames | 66,984 frames per camera; max offset 7.63e-7 s; 0 over 1e-4 s; 0 segment/table length mismatches | `reports/validation_report.json` |
 | Frozen split | train 374 / val 30 / test 50 / excluded 0; train per task 34–42 → max 34 demos per task | `splits.json` |
 | Corruption tests | 35 passed (each injected corruption caught by the expected rule and severity) | `tests/test_validation.py`, `tests/test_splits.py` |
+| Compatibility, Robot A (LIBERO Panda) vs dataset | 16 PASS / 4 NEEDS_MAPPING / 4 UNKNOWN / 2 FAIL (M7, M10: zero-shot only). Fine-tune: needs review of ordering (R3a/b); zero-shot: blocked | `reports/compat_libero_panda.md` |
+| Compatibility, Robot B (SO-101) vs dataset | 8 PASS / 4 NEEDS_MAPPING / 4 UNKNOWN / 10 FAIL. Fine-tune blocked by R0, R1, R2, R4, R5a, R5b, R6, R8, R9 | `reports/compat_so101_follower.md` |
+| Padding probe (real frames, pretrained weights) | state (2,8)→(2,32), action (2,50,7)→(2,50,32), pad columns zero; loss on 7 dims; 45/50 steps masked near episode end; output |mean| dims 6–9 ≈ 0.006–0.010 | `docs/padding_probe.json` |

@@ -39,3 +39,14 @@ split:
   seed: 0
   test_per_task: 5
   val_per_task: 3
+
+# What the numbers mean (Spec 02, docs/dataset_schema.md). The dataset's own metadata names are
+# placeholders ("state", "actions"), so these come from measurements + LeRobot's LIBERO sim code.
+semantics:
+  provenance: measured
+  source: "docs/dataset_schema.md (corr(action, Δstate) 0.93/0.99/0.97; gripper values {-1,+1}); lerobot/sim/integrations/libero.py conventions()"
+  action_mode: delta
+  action_representation: eef_delta
+  action_units: [norm, norm, norm, norm, norm, norm, binary]
+  state_representation: eef_pose
+  state_units: [m, m, m, rad, rad, rad, m, m]

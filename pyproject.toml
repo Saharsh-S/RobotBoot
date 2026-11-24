@@ -9,6 +9,7 @@ dependencies = [
     # torchcodec and jsonlines (PyPI metadata for lerobot 0.7.0).
     "lerobot[smolvla,dataset]==0.7.0",
     "matplotlib",  # plots (Spec 00 stack)
+    "pydantic>=2.14,<3",
 ]
 
 [dependency-groups]

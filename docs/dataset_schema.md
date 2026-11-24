@@ -41,7 +41,7 @@ One episode = 114–254 frames (median 146, i.e. ~14.6 s at the labeled 10 fps) 
 | Interval vs 1/fps (0.1 s) | max error 1.5 µs (float32 rounding) [measured] |
 | Decoded video frame time vs table time | max 7.6e-7 s over 5,378 sampled frames per camera, **0** beyond LeRobot's 1e-4 s tolerance [measured]. Sampling: 10 random + first + last frame per episode; frame chosen exactly as LeRobot's loader does (`round(t·fps)`) |
 | Video span vs table span per episode | identical for all episodes [measured] |
-| **Open:** labeled fps 10 vs simulator control 20 Hz | LeRobot's sim steps at 20 Hz (`envs/configs.py`, "must match robosuite's control_freq") while `info.json` says 10 fps. The longest demo is 254 frames and LeRobot's code says "longest training demo has 254 steps" (`libero.py:136`), so **one dataset frame = one sim step** [inferred]. The 10 fps label then affects only timestamps. **Resolve in Spec 04** |
+| **Resolved in Spec 04:** labeled fps 10 vs simulator control 20 Hz | LeRobot's sim steps at 20 Hz (`envs/configs.py`, "must match robosuite's control_freq") while `info.json` says 10 fps. The longest demo is 254 frames and LeRobot's code says "longest training demo has 254 steps" (`libero.py:136`), so **one dataset frame = one sim step**. Spec 04 confirmed it: the data is OpenVLA's no-op-removed replay (500 → 454 LIBERO-Object demos, arXiv 2406.09246; 0 no-op frames measured) and openpi's converter writes `fps=10`. Execute one action per 20 Hz sim step (`reports/compat_libero_panda.md` R9) |
 
 ## Mapping onto SmolVLA (`docs/model_io.md`)
 
@@ -51,7 +51,7 @@ One episode = 114–254 frames (median 146, i.e. ~14.6 s at the labeled 10 fps) 
 | `observation.images.image2` | `observation.images.camera2` | rename | NEEDS_MAPPING |
 | — | `observation.images.camera3` | none: missing cameras are skipped (`empty_cameras: 0`, `modeling_smolvla.py:424-432`) | OK |
 | image 256×256 | resized with padding to 512×512 | automatic (upsample, no padding for square input) | OK |
-| `observation.state` [8] | `observation.state`, padded to 32 | the checkpoint declares state dim **6**; fine-tuning rebuilds features from the dataset (`policies/factory.py:335-367`), and padding to 32 makes shapes fit | NEEDS_MAPPING (shape), **semantic mismatch**: pretrained on SO-100 joint angles, here eef pose |
+| `observation.state` [8] | `observation.state`, padded to 32 | the checkpoint declares state dim **6**; padding to 32 makes shapes fit. *Correction (Spec 04):* `make_policy` replaces only the OUTPUT features from the dataset and keeps the checkpoint's input features (`policies/factory.py:338-341`), so the true state shape must be declared explicitly (`robotboot/embodiment/adapter.py`, `docs/padding.md`) | NEEDS_MAPPING (shape), **semantic mismatch**: pretrained on SO-100 joint angles, here eef pose |
 | `action` [7] | model output 32 → keep first 7 | same as state | NEEDS_MAPPING (shape), **semantic mismatch**: pretrained on absolute joint targets, here delta eef + binary gripper |
 | `task` | tokenized, max 48 | none (max 13 tokens) | OK |
 | normalization | MEAN_STD state/action | checkpoint ships no usable stats (`docs/model_io.md#normalization`); `meta/stats.json` covers all 1,693 episodes incl. future test → **compute from train split only** (Spec 05/06) | NEEDS_MAPPING |
@@ -61,7 +61,7 @@ The action/state *meaning* differs from pretraining (new embodiment and new acti
 the onboarding problem this project studies, not a blocker.
 
 ## Still open
-1. fps label (10) vs sim control rate (20 Hz): above.
+1. ~~fps label (10) vs sim control rate (20 Hz)~~ resolved in Spec 04 (above).
 2. Image orientation: the sim flips images (`libero.py:58`, `flip_images=True`); the dataset frames look
    upright (`reports/figures/dataset/ep807_frames.png`). Whether sim observations and dataset frames
    have the *same* orientation can only be checked by running the sim (Linux/Kaggle, Spec 05).

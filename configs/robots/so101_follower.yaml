@@ -1,0 +1,88 @@
+# Robot B: a different, documented robot: the SO-101 follower arm (LeRobot "so_follower"), as
+# recorded in IlyaGusev/so101_pick_gum@82136b2 (the Spec 02 Option A candidate). Every value cited.
+# This is SmolVLA's pretraining robot family (SO-100/SO-101), NOT the robot in our dataset.
+robot_id: so101_follower
+embodiment_type:
+  value: "SO-101 follower: 6 Feetech STS3215 servos (5 arm joints + gripper), real hardware"
+  provenance: documented
+  source: "[lr-so] Motor(1..6, 'sts3215') (so_follower.py lines 72-77); [card] robot_type 'so_follower'"
+control_hz:
+  value: 20
+  provenance: documented
+  source: "[card] fps 20; [lr-record] record_loop drives the robot at the dataset fps (lerobot_record.py lines 232-373)"
+dataset_fps_label:
+  value: 20
+  provenance: documented
+  source: "[lr-record] record_loop requires dataset.fps == control fps (lerobot_record.py line 263); [card] fps 20"
+dataset_frame_control_steps:
+  value: 1
+  provenance: documented
+  source: "[lr-record] each loop cycle does get_observation, send_action, add_frame once (lerobot_record.py lines 312, 366, 373)"
+joints:
+  - name: shoulder_pan
+    index: 0
+    unit: {value: deg, provenance: measured, source: "[stats] body joints reach |x| > 100 (wrist_flex action max 113.2), impossible in RANGE_M100_100, so DEGREES ([lr-so] line 68)"}
+    limit_min: {provenance: unknown, note: "set by each robot's calibration file, not in the dataset"}
+    limit_max: {provenance: unknown}
+  - name: shoulder_lift
+    index: 1
+    unit: {value: deg, provenance: measured, source: "[stats] see shoulder_pan"}
+    limit_min: {provenance: unknown}
+    limit_max: {provenance: unknown}
+  - name: elbow_flex
+    index: 2
+    unit: {value: deg, provenance: measured, source: "[stats] see shoulder_pan"}
+    limit_min: {provenance: unknown}
+    limit_max: {provenance: unknown}
+  - name: wrist_flex
+    index: 3
+    unit: {value: deg, provenance: measured, source: "[stats] action max 113.2"}
+    limit_min: {provenance: unknown}
+    limit_max: {provenance: unknown}
+  - name: wrist_roll
+    index: 4
+    unit: {value: deg, provenance: measured, source: "[stats] see shoulder_pan"}
+    limit_min: {provenance: unknown}
+    limit_max: {provenance: unknown}
+  - name: gripper
+    index: 5
+    is_gripper: true
+    unit: {value: pct_0_100, provenance: documented, source: "[lr-so] gripper MotorNormMode.RANGE_0_100 (line 77)"}
+    limit_min: {value: 0, provenance: documented, source: "[lr-so] RANGE_0_100 (line 77)"}
+    limit_max: {value: 100, provenance: documented, source: "[lr-so] RANGE_0_100 (line 77)"}
+state:
+  dim: {value: 6, provenance: documented, source: "[card] observation.state shape [6]"}
+  representation: {value: joint_position, provenance: documented, source: "[card] names '*.pos'; [lr-so] observation reads Present_Position"}
+  units: {value: [deg, deg, deg, deg, deg, pct_0_100], provenance: measured, source: "[stats] see joints"}
+  ordering:
+    value: [shoulder_pan.pos, shoulder_lift.pos, elbow_flex.pos, wrist_flex.pos, wrist_roll.pos, gripper.pos]
+    provenance: documented
+    source: "[card] observation.state names"
+action:
+  dim: {value: 6, provenance: documented, source: "[card] action shape [6]"}
+  representation: {value: joint_position, provenance: documented, source: "[card] names '*.pos'; [lr-so] send_action writes Goal_Position (line 212)"}
+  mode: {value: absolute, provenance: documented, source: "[lr-so] send_action writes the goal position itself (line 212)"}
+  units: {value: [deg, deg, deg, deg, deg, pct_0_100], provenance: measured, source: "[stats] see joints"}
+  ordering:
+    value: [shoulder_pan.pos, shoulder_lift.pos, elbow_flex.pos, wrist_flex.pos, wrist_roll.pos, gripper.pos]
+    provenance: documented
+    source: "[card] action names"
+  gripper_index: 5
+  gripper_encoding: {value: continuous, provenance: documented, source: "[lr-so] RANGE_0_100 (line 77); [stats] action[5] spans 0.0..63.5"}
+  bound_low: {provenance: unknown, note: "joint ranges come from per-robot calibration; not documented in the dataset"}
+  bound_high: {provenance: unknown}
+cameras:
+  - key: observation.images.wrist
+    role: {value: wrist, provenance: documented, source: "[card] key name 'wrist'"}
+    resolution_hw: {value: [480, 640], provenance: documented, source: "[card] shape [480, 640, 3]"}
+    fps: {value: 20, provenance: documented, source: "[card] video.fps 20"}
+  - key: observation.images.overhead
+    role: {value: top, provenance: documented, source: "[card] key name 'overhead'"}
+    resolution_hw: {value: [1080, 1120], provenance: documented, source: "[card] shape [1080, 1120, 3]"}
+    fps: {value: 20, provenance: documented, source: "[card] video.fps 20"}
+workspace: {provenance: unknown}
+sources:
+  card: "IlyaGusev/so101_pick_gum@82136b23 meta/info.json (reports/dataset_candidates_meta.json)"
+  stats: "IlyaGusev/so101_pick_gum@82136b23 meta/stats.json: action min [-64.4,-102.2,-69.0,-19.5,-55.5,0.0], max [23.8,69.8,97.4,113.2,110.8,63.5]"
+  lr-so: "lerobot/robots/so_follower/so_follower.py (lerobot 0.7.0)"
+  lr-record: "lerobot/scripts/lerobot_record.py record_loop (lerobot 0.7.0)"

@@ -1,0 +1,193 @@
+{
+ "label": "measured",
+ "train_episode_used": 807,
+ "checkpoint_input_features": {
+  "observation.state": [
+   6
+  ],
+  "observation.images.camera1": [
+   3,
+   256,
+   256
+  ],
+  "observation.images.camera2": [
+   3,
+   256,
+   256
+  ],
+  "observation.images.camera3": [
+   3,
+   256,
+   256
+  ]
+ },
+ "checkpoint_output_features": {
+  "action": [
+   6
+  ]
+ },
+ "output_features_after_dataset_override": {
+  "action": [
+   7
+  ]
+ },
+ "input_features_kept_from_checkpoint": {
+  "observation.state": [
+   6
+  ],
+  "observation.images.camera1": [
+   3,
+   256,
+   256
+  ],
+  "observation.images.camera2": [
+   3,
+   256,
+   256
+  ],
+  "observation.images.camera3": [
+   3,
+   256,
+   256
+  ]
+ },
+ "raw_batch_shapes": {
+  "observation.state": [
+   2,
+   8
+  ],
+  "action": [
+   2,
+   50,
+   7
+  ],
+  "timestamp": [
+   2
+  ],
+  "frame_index": [
+   2
+  ],
+  "episode_index": [
+   2
+  ],
+  "index": [
+   2
+  ],
+  "task_index": [
+   2
+  ],
+  "action_is_pad": [
+   2,
+   50
+  ],
+  "observation.images.image": [
+   2,
+   3,
+   256,
+   256
+  ],
+  "observation.images.image2": [
+   2,
+   3,
+   256,
+   256
+  ]
+ },
+ "preprocessed_shapes": {
+  "action": [
+   2,
+   50,
+   7
+  ],
+  "action_is_pad": [
+   2,
+   50
+  ],
+  "index": [
+   2
+  ],
+  "task_index": [
+   2
+  ],
+  "episode_index": [
+   2
+  ],
+  "frame_index": [
+   2
+  ],
+  "timestamp": [
+   2
+  ],
+  "observation.state": [
+   2,
+   8
+  ],
+  "observation.images.camera1": [
+   2,
+   3,
+   256,
+   256
+  ],
+  "observation.images.camera2": [
+   2,
+   3,
+   256,
+   256
+  ],
+  "observation.language.tokens": [
+   2,
+   48
+  ],
+  "observation.language.attention_mask": [
+   2,
+   48
+  ]
+ },
+ "state_after_prepare_state": [
+  2,
+  32
+ ],
+ "state_pad_columns_all_zero": true,
+ "action_after_prepare_action": [
+  2,
+  50,
+  32
+ ],
+ "action_pad_columns_all_zero": true,
+ "action_is_pad_true_count_per_sample": [
+  0,
+  45
+ ],
+ "loss_forward": {
+  "losses_after_forward": 0.766575038433075,
+  "losses_after_in_ep_bound": 0.45450159907341003,
+  "losses_after_rm_padding": 0.45450159907341003,
+  "loss": 0.8263665437698364
+ },
+ "loss": 0.8263665437698364,
+ "sample_actions_full_shape": [
+  1,
+  50,
+  32
+ ],
+ "sample_actions_padded_dims_abs_mean": 0.009471599012613297,
+ "sample_actions_real_dims_abs_mean": 0.510040283203125,
+ "sample_actions_abs_mean_per_dim_0_to_9": [
+  0.5496,
+  0.36,
+  0.5703,
+  0.8578,
+  0.2595,
+  0.9627,
+  0.0103,
+  0.0064,
+  0.0079,
+  0.0063
+ ],
+ "predict_action_chunk_shape": [
+  1,
+  50,
+  7
+ ],
+ "note": "pretrained weights, no fine-tuning, no dataset normalization stats: values are not meaningful, shapes are"
+}
