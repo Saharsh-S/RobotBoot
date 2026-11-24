@@ -1,0 +1,3324 @@
+{
+ "label": "measured",
+ "dataset": {
+  "repo_id": "lerobot/libero",
+  "revision": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+  "episodes": [
+   807,
+   1260
+  ],
+  "n_episodes": 454,
+  "frames": 66984
+ },
+ "thresholds": {
+  "timestamp_tolerance_s": 0.0001,
+  "video_noise_floor_s": 1e-05,
+  "robust_z": 3.5,
+  "near_bound_fraction": 0.9,
+  "near_bound_min_run": 10,
+  "constant_range": 1e-08,
+  "exact_duplicate_distance": 1e-09,
+  "fingerprint_points": 32
+ },
+ "valid_episodes": 454,
+ "invalid_episodes": 0,
+ "episodes_with_warnings_only": 128,
+ "counts_by_rule": {
+  "E01": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "E02": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "E03": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "E04": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "E05": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "E06": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "E07": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "E08": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "E09": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "E10": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "W01": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "W02": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "W03": {
+   "issues": 22,
+   "episodes": 22
+  },
+  "W04": {
+   "issues": 114,
+   "episodes": 109
+  },
+  "W05": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "W06": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "W07": {
+   "issues": 0,
+   "episodes": 0
+  },
+  "W08": {
+   "issues": 0,
+   "episodes": 0
+  }
+ },
+ "rule_descriptions": {
+  "E01": [
+   "ERROR",
+   "E01: action width must equal the expected action_dim."
+  ],
+  "E02": [
+   "ERROR",
+   "E02: state width must equal the expected state_dim."
+  ],
+  "E03": [
+   "ERROR",
+   "E03: no NaN or inf anywhere in state or action."
+  ],
+  "E04": [
+   "ERROR",
+   "E04: instruction present and non-empty."
+  ],
+  "E05": [
+   "ERROR",
+   "E05: table timestamps strictly increasing (no duplicates, no backwards steps)."
+  ],
+  "E06": [
+   "ERROR",
+   "E06: every expected camera exists for the episode and decodes."
+  ],
+  "E07": [
+   "ERROR",
+   "E07: action inside the documented hard bounds [action_low, action_high]."
+  ],
+  "E08": [
+   "ERROR",
+   "E08: decoded frames within LeRobot's tolerance and the video segment not shorter than the table."
+  ],
+  "E09": [
+   "ERROR",
+   "E09: the episode's task belongs to the configured suite, and only one task per episode."
+  ],
+  "E10": [
+   "ERROR",
+   "E10: episode boundaries intact: frame_index == 0..n-1, length matches metadata, >= 2 frames."
+  ],
+  "W01": [
+   "WARNING",
+   "W01: every inter-frame interval within 1/fps +- tolerance (positive steps only; E05 covers <= 0)."
+  ],
+  "W02": [
+   "WARNING",
+   "W02: loadable but imperfect video: offsets above float noise yet within tolerance, or extra frames."
+  ],
+  "W03": [
+   "WARNING",
+   "W03: episode length is a robust outlier within its task (|modified z| > 3.5)."
+  ],
+  "W04": [
+   "WARNING",
+   "W04: a continuous action dim (not the binary gripper) stays near its bound for a sustained run."
+  ],
+  "W05": [
+   "WARNING",
+   "W05: a state or action dimension never changes during the episode (possible dead sensor)."
+  ],
+  "W06": [
+   "WARNING",
+   "W06: end-effector path length is a low robust outlier within its task (modified z < -3.5)."
+  ],
+  "W07": [
+   "WARNING",
+   "W07: this episode's state+action trajectory nearly equals another episode's."
+  ],
+  "W08": [
+   "WARNING",
+   "W08: the gripper action takes only the values -1 and +1 (measured contract, Spec 02)."
+  ]
+ },
+ "issues_per_episode": {
+  "814": [
+   "W03"
+  ],
+  "817": [
+   "W04"
+  ],
+  "819": [
+   "W04"
+  ],
+  "823": [
+   "W04"
+  ],
+  "825": [
+   "W04"
+  ],
+  "826": [
+   "W04"
+  ],
+  "827": [
+   "W04"
+  ],
+  "834": [
+   "W04"
+  ],
+  "840": [
+   "W04"
+  ],
+  "841": [
+   "W03"
+  ],
+  "844": [
+   "W04"
+  ],
+  "845": [
+   "W04",
+   "W04"
+  ],
+  "847": [
+   "W04"
+  ],
+  "852": [
+   "W04"
+  ],
+  "855": [
+   "W04"
+  ],
+  "859": [
+   "W04"
+  ],
+  "861": [
+   "W04"
+  ],
+  "862": [
+   "W04"
+  ],
+  "866": [
+   "W03"
+  ],
+  "869": [
+   "W04"
+  ],
+  "872": [
+   "W04"
+  ],
+  "878": [
+   "W04",
+   "W04"
+  ],
+  "881": [
+   "W04"
+  ],
+  "884": [
+   "W04"
+  ],
+  "887": [
+   "W04"
+  ],
+  "896": [
+   "W04"
+  ],
+  "903": [
+   "W04"
+  ],
+  "908": [
+   "W03"
+  ],
+  "910": [
+   "W04"
+  ],
+  "914": [
+   "W04"
+  ],
+  "920": [
+   "W04"
+  ],
+  "921": [
+   "W04"
+  ],
+  "923": [
+   "W03"
+  ],
+  "927": [
+   "W04"
+  ],
+  "931": [
+   "W04"
+  ],
+  "933": [
+   "W03"
+  ],
+  "938": [
+   "W04"
+  ],
+  "939": [
+   "W03",
+   "W04"
+  ],
+  "945": [
+   "W04"
+  ],
+  "949": [
+   "W04"
+  ],
+  "953": [
+   "W04"
+  ],
+  "960": [
+   "W04"
+  ],
+  "961": [
+   "W04"
+  ],
+  "964": [
+   "W04"
+  ],
+  "966": [
+   "W04"
+  ],
+  "971": [
+   "W04"
+  ],
+  "975": [
+   "W04"
+  ],
+  "976": [
+   "W03"
+  ],
+  "977": [
+   "W04"
+  ],
+  "978": [
+   "W03"
+  ],
+  "985": [
+   "W04"
+  ],
+  "986": [
+   "W03"
+  ],
+  "990": [
+   "W04"
+  ],
+  "994": [
+   "W04"
+  ],
+  "998": [
+   "W04"
+  ],
+  "999": [
+   "W04"
+  ],
+  "1006": [
+   "W04"
+  ],
+  "1012": [
+   "W04"
+  ],
+  "1014": [
+   "W04"
+  ],
+  "1023": [
+   "W04"
+  ],
+  "1026": [
+   "W04"
+  ],
+  "1030": [
+   "W04"
+  ],
+  "1031": [
+   "W04"
+  ],
+  "1046": [
+   "W04"
+  ],
+  "1048": [
+   "W04"
+  ],
+  "1052": [
+   "W04"
+  ],
+  "1053": [
+   "W04"
+  ],
+  "1056": [
+   "W03"
+  ],
+  "1059": [
+   "W04"
+  ],
+  "1061": [
+   "W04"
+  ],
+  "1063": [
+   "W04"
+  ],
+  "1064": [
+   "W04"
+  ],
+  "1068": [
+   "W04"
+  ],
+  "1069": [
+   "W04"
+  ],
+  "1071": [
+   "W03",
+   "W04"
+  ],
+  "1076": [
+   "W04"
+  ],
+  "1081": [
+   "W04",
+   "W04"
+  ],
+  "1085": [
+   "W04"
+  ],
+  "1086": [
+   "W04"
+  ],
+  "1088": [
+   "W04"
+  ],
+  "1090": [
+   "W03"
+  ],
+  "1091": [
+   "W04"
+  ],
+  "1092": [
+   "W04"
+  ],
+  "1096": [
+   "W04"
+  ],
+  "1100": [
+   "W03"
+  ],
+  "1104": [
+   "W04",
+   "W04"
+  ],
+  "1105": [
+   "W03"
+  ],
+  "1106": [
+   "W04"
+  ],
+  "1110": [
+   "W04"
+  ],
+  "1113": [
+   "W04"
+  ],
+  "1115": [
+   "W04"
+  ],
+  "1118": [
+   "W04"
+  ],
+  "1119": [
+   "W03"
+  ],
+  "1120": [
+   "W03"
+  ],
+  "1124": [
+   "W04"
+  ],
+  "1126": [
+   "W04"
+  ],
+  "1127": [
+   "W04"
+  ],
+  "1131": [
+   "W04"
+  ],
+  "1138": [
+   "W04"
+  ],
+  "1143": [
+   "W03"
+  ],
+  "1149": [
+   "W04"
+  ],
+  "1151": [
+   "W04"
+  ],
+  "1154": [
+   "W03"
+  ],
+  "1158": [
+   "W04"
+  ],
+  "1168": [
+   "W04"
+  ],
+  "1177": [
+   "W03",
+   "W04"
+  ],
+  "1178": [
+   "W04"
+  ],
+  "1181": [
+   "W03"
+  ],
+  "1183": [
+   "W04"
+  ],
+  "1186": [
+   "W04"
+  ],
+  "1187": [
+   "W04",
+   "W04"
+  ],
+  "1188": [
+   "W04"
+  ],
+  "1194": [
+   "W04"
+  ],
+  "1198": [
+   "W03"
+  ],
+  "1201": [
+   "W04"
+  ],
+  "1204": [
+   "W04"
+  ],
+  "1211": [
+   "W04"
+  ],
+  "1212": [
+   "W04"
+  ],
+  "1214": [
+   "W04"
+  ],
+  "1215": [
+   "W04"
+  ],
+  "1219": [
+   "W04"
+  ],
+  "1220": [
+   "W04"
+  ],
+  "1237": [
+   "W04"
+  ],
+  "1240": [
+   "W04"
+  ],
+  "1245": [
+   "W04"
+  ],
+  "1250": [
+   "W04"
+  ],
+  "1253": [
+   "W04"
+  ],
+  "1259": [
+   "W04"
+  ]
+ },
+ "issues": [
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 814,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 3.93,
+   "threshold": 3.5,
+   "message": "length 175 frames vs task median 140 (MAD 6.0), z=3.9"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 817,
+   "frame_start": 10,
+   "frame_end": 19,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 819,
+   "frame_start": 60,
+   "frame_end": 70,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 823,
+   "frame_start": 67,
+   "frame_end": 79,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 825,
+   "frame_start": 59,
+   "frame_end": 70,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 826,
+   "frame_start": 57,
+   "frame_end": 72,
+   "measured": 16,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 16 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 827,
+   "frame_start": 65,
+   "frame_end": 77,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 834,
+   "frame_start": 64,
+   "frame_end": 75,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 840,
+   "frame_start": 60,
+   "frame_end": 74,
+   "measured": 15,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 15 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 841,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 8.09,
+   "threshold": 3.5,
+   "message": "length 224 frames vs task median 158 (MAD 5.5), z=8.1"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 844,
+   "frame_start": 56,
+   "frame_end": 68,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 845,
+   "frame_start": 11,
+   "frame_end": 22,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 845,
+   "frame_start": 65,
+   "frame_end": 78,
+   "measured": 14,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 14 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 847,
+   "frame_start": 69,
+   "frame_end": 79,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 852,
+   "frame_start": 60,
+   "frame_end": 69,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 855,
+   "frame_start": 25,
+   "frame_end": 38,
+   "measured": 14,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 14 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 859,
+   "frame_start": 8,
+   "frame_end": 18,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 861,
+   "frame_start": 56,
+   "frame_end": 68,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 862,
+   "frame_start": 95,
+   "frame_end": 104,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 866,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 9.07,
+   "threshold": 3.5,
+   "message": "length 254 frames vs task median 133 (MAD 9.0), z=9.1"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 869,
+   "frame_start": 55,
+   "frame_end": 67,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 872,
+   "frame_start": 58,
+   "frame_end": 72,
+   "measured": 15,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 15 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 878,
+   "frame_start": 7,
+   "frame_end": 16,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 878,
+   "frame_start": 31,
+   "frame_end": 40,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 881,
+   "frame_start": 53,
+   "frame_end": 67,
+   "measured": 15,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 15 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 884,
+   "frame_start": 64,
+   "frame_end": 73,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 887,
+   "frame_start": 55,
+   "frame_end": 64,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 896,
+   "frame_start": 98,
+   "frame_end": 108,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 903,
+   "frame_start": 61,
+   "frame_end": 70,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 908,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 6.3,
+   "threshold": 3.5,
+   "message": "length 195 frames vs task median 153 (MAD 4.5), z=6.3"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 910,
+   "frame_start": 62,
+   "frame_end": 73,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 914,
+   "frame_start": 25,
+   "frame_end": 42,
+   "measured": 18,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 18 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 920,
+   "frame_start": 60,
+   "frame_end": 70,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 921,
+   "frame_start": 58,
+   "frame_end": 73,
+   "measured": 16,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 16 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 923,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 4.65,
+   "threshold": 3.5,
+   "message": "length 195 frames vs task median 133 (MAD 9.0), z=4.6"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 927,
+   "frame_start": 67,
+   "frame_end": 77,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 931,
+   "frame_start": 27,
+   "frame_end": 37,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 933,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 3.54,
+   "threshold": 3.5,
+   "message": "length 149 frames vs task median 128 (MAD 4.0), z=3.5"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 938,
+   "frame_start": 74,
+   "frame_end": 89,
+   "measured": 16,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 16 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 939,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 7.15,
+   "threshold": 3.5,
+   "message": "length 207 frames vs task median 154 (MAD 5.0), z=7.1"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 939,
+   "frame_start": 115,
+   "frame_end": 125,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 945,
+   "frame_start": 62,
+   "frame_end": 72,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 949,
+   "frame_start": 68,
+   "frame_end": 81,
+   "measured": 14,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 14 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 953,
+   "frame_start": 35,
+   "frame_end": 46,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 960,
+   "frame_start": 36,
+   "frame_end": 46,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 961,
+   "frame_start": 31,
+   "frame_end": 43,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 964,
+   "frame_start": 89,
+   "frame_end": 100,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 966,
+   "frame_start": 59,
+   "frame_end": 70,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 971,
+   "frame_start": 66,
+   "frame_end": 75,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 975,
+   "frame_start": 64,
+   "frame_end": 76,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 976,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 6.58,
+   "threshold": 3.5,
+   "message": "length 167 frames vs task median 128 (MAD 4.0), z=6.6"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 977,
+   "frame_start": 65,
+   "frame_end": 74,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 978,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 5.1,
+   "threshold": 3.5,
+   "message": "length 187 frames vs task median 153 (MAD 4.5), z=5.1"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 985,
+   "frame_start": 51,
+   "frame_end": 61,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 986,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 8.26,
+   "threshold": 3.5,
+   "message": "length 177 frames vs task median 128 (MAD 4.0), z=8.3"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 990,
+   "frame_start": 55,
+   "frame_end": 67,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 994,
+   "frame_start": 67,
+   "frame_end": 79,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 998,
+   "frame_start": 63,
+   "frame_end": 77,
+   "measured": 15,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 15 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 999,
+   "frame_start": 37,
+   "frame_end": 46,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1006,
+   "frame_start": 62,
+   "frame_end": 72,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1012,
+   "frame_start": 62,
+   "frame_end": 73,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1014,
+   "frame_start": 61,
+   "frame_end": 76,
+   "measured": 16,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 16 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1023,
+   "frame_start": 6,
+   "frame_end": 15,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1026,
+   "frame_start": 54,
+   "frame_end": 67,
+   "measured": 14,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 14 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1030,
+   "frame_start": 62,
+   "frame_end": 76,
+   "measured": 15,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 15 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1031,
+   "frame_start": 64,
+   "frame_end": 74,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1046,
+   "frame_start": 12,
+   "frame_end": 21,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[0] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1048,
+   "frame_start": 68,
+   "frame_end": 79,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1052,
+   "frame_start": 26,
+   "frame_end": 41,
+   "measured": 16,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 16 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1053,
+   "frame_start": 106,
+   "frame_end": 115,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1056,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 5.9,
+   "threshold": 3.5,
+   "message": "length 163 frames vs task median 128 (MAD 4.0), z=5.9"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1059,
+   "frame_start": 64,
+   "frame_end": 77,
+   "measured": 14,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 14 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1061,
+   "frame_start": 65,
+   "frame_end": 74,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1063,
+   "frame_start": 56,
+   "frame_end": 68,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1064,
+   "frame_start": 32,
+   "frame_end": 44,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1068,
+   "frame_start": 69,
+   "frame_end": 80,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1069,
+   "frame_start": 28,
+   "frame_end": 38,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1071,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 14.84,
+   "threshold": 3.5,
+   "message": "length 216 frames vs task median 128 (MAD 4.0), z=14.8"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1071,
+   "frame_start": 96,
+   "frame_end": 106,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1076,
+   "frame_start": 69,
+   "frame_end": 81,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1081,
+   "frame_start": 10,
+   "frame_end": 20,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1081,
+   "frame_start": 67,
+   "frame_end": 77,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1085,
+   "frame_start": 9,
+   "frame_end": 18,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1086,
+   "frame_start": 64,
+   "frame_end": 75,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1088,
+   "frame_start": 30,
+   "frame_end": 42,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1090,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 6.65,
+   "threshold": 3.5,
+   "message": "length 219 frames vs task median 150 (MAD 7.0), z=6.6"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1091,
+   "frame_start": 27,
+   "frame_end": 45,
+   "measured": 19,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 19 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1092,
+   "frame_start": 62,
+   "frame_end": 71,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1096,
+   "frame_start": 33,
+   "frame_end": 44,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1100,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 3.9,
+   "threshold": 3.5,
+   "message": "length 179 frames vs task median 153 (MAD 4.5), z=3.9"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1104,
+   "frame_start": 12,
+   "frame_end": 22,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1104,
+   "frame_start": 66,
+   "frame_end": 75,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1105,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 6.3,
+   "threshold": 3.5,
+   "message": "length 196 frames vs task median 140 (MAD 6.0), z=6.3"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1106,
+   "frame_start": 13,
+   "frame_end": 22,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1110,
+   "frame_start": 64,
+   "frame_end": 73,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1113,
+   "frame_start": 27,
+   "frame_end": 39,
+   "measured": 13,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 13 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1115,
+   "frame_start": 32,
+   "frame_end": 42,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1118,
+   "frame_start": 66,
+   "frame_end": 77,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1119,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 4.72,
+   "threshold": 3.5,
+   "message": "length 199 frames vs task median 150 (MAD 7.0), z=4.7"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1120,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 4.24,
+   "threshold": 3.5,
+   "message": "length 194 frames vs task median 150 (MAD 7.0), z=4.2"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1124,
+   "frame_start": 60,
+   "frame_end": 74,
+   "measured": 15,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 15 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1126,
+   "frame_start": 29,
+   "frame_end": 38,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1127,
+   "frame_start": 63,
+   "frame_end": 72,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1131,
+   "frame_start": 55,
+   "frame_end": 64,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1138,
+   "frame_start": 58,
+   "frame_end": 72,
+   "measured": 15,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 15 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1143,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 5.4,
+   "threshold": 3.5,
+   "message": "length 189 frames vs task median 153 (MAD 4.5), z=5.4"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1149,
+   "frame_start": 81,
+   "frame_end": 91,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1151,
+   "frame_start": 65,
+   "frame_end": 74,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1154,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 3.93,
+   "threshold": 3.5,
+   "message": "length 175 frames vs task median 140 (MAD 6.0), z=3.9"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1158,
+   "frame_start": 61,
+   "frame_end": 71,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1168,
+   "frame_start": 58,
+   "frame_end": 69,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1177,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 5.1,
+   "threshold": 3.5,
+   "message": "length 201 frames vs task median 133 (MAD 9.0), z=5.1"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1177,
+   "frame_start": 125,
+   "frame_end": 135,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1178,
+   "frame_start": 26,
+   "frame_end": 44,
+   "measured": 19,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 19 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1181,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 6.26,
+   "threshold": 3.5,
+   "message": "length 221 frames vs task median 138 (MAD 9.0), z=6.3"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1183,
+   "frame_start": 26,
+   "frame_end": 41,
+   "measured": 16,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 16 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1186,
+   "frame_start": 69,
+   "frame_end": 82,
+   "measured": 14,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 14 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1187,
+   "frame_start": 11,
+   "frame_end": 20,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1187,
+   "frame_start": 59,
+   "frame_end": 68,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1188,
+   "frame_start": 57,
+   "frame_end": 68,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1194,
+   "frame_start": 69,
+   "frame_end": 78,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W03",
+   "severity": "WARNING",
+   "episode_index": 1198,
+   "frame_start": null,
+   "frame_end": null,
+   "measured": 3.67,
+   "threshold": 3.5,
+   "message": "length 187 frames vs task median 138 (MAD 9.0), z=3.7"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1201,
+   "frame_start": 49,
+   "frame_end": 60,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1204,
+   "frame_start": 35,
+   "frame_end": 51,
+   "measured": 17,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 17 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1211,
+   "frame_start": 64,
+   "frame_end": 74,
+   "measured": 11,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 11 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1212,
+   "frame_start": 60,
+   "frame_end": 75,
+   "measured": 16,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 16 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1214,
+   "frame_start": 54,
+   "frame_end": 67,
+   "measured": 14,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 14 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1215,
+   "frame_start": 71,
+   "frame_end": 82,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1219,
+   "frame_start": 60,
+   "frame_end": 69,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1220,
+   "frame_start": 27,
+   "frame_end": 48,
+   "measured": 22,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 22 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1237,
+   "frame_start": 54,
+   "frame_end": 68,
+   "measured": 15,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 15 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1240,
+   "frame_start": 62,
+   "frame_end": 75,
+   "measured": 14,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 14 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1245,
+   "frame_start": 8,
+   "frame_end": 17,
+   "measured": 10,
+   "threshold": 10,
+   "message": "action[1] |a| >= 0.90 for 10 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1250,
+   "frame_start": 57,
+   "frame_end": 68,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1253,
+   "frame_start": 4,
+   "frame_end": 18,
+   "measured": 15,
+   "threshold": 10,
+   "message": "action[0] |a| >= 0.90 for 15 consecutive frames"
+  },
+  {
+   "rule_id": "W04",
+   "severity": "WARNING",
+   "episode_index": 1259,
+   "frame_start": 62,
+   "frame_end": 73,
+   "measured": 12,
+   "threshold": 10,
+   "message": "action[2] |a| >= 0.90 for 12 consecutive frames"
+  }
+ ],
+ "missingness": {
+  "state_nan": 0,
+  "action_nan": 0,
+  "missing_tasks": 0,
+  "missing_cameras": 0
+ },
+ "state_per_dim": [
+  {
+   "dim": "state[0]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -0.1765444278717041,
+   "p01": -0.14911890715360643,
+   "median": -0.020408389158546925,
+   "p99": 0.09063626825809479,
+   "max": 0.14580604434013367,
+   "histogram": {
+    "counts": [
+     30,
+     134,
+     1425,
+     2595,
+     3114,
+     3595,
+     3280,
+     3016,
+     2710,
+     2407,
+     2076,
+     2108,
+     2419,
+     2967,
+     3184,
+     3502,
+     3725,
+     3793,
+     4026,
+     4680,
+     4536,
+     3286,
+     1890,
+     1229,
+     648,
+     364,
+     158,
+     58,
+     18,
+     11
+    ],
+    "edges": [
+     -0.1765444278717041,
+     -0.1657994121313095,
+     -0.15505439639091492,
+     -0.14430938065052032,
+     -0.13356436491012574,
+     -0.12281934916973114,
+     -0.11207433342933654,
+     -0.10132931768894195,
+     -0.09058430194854736,
+     -0.07983928620815277,
+     -0.06909427046775818,
+     -0.058349254727363575,
+     -0.04760423898696897,
+     -0.036859223246574396,
+     -0.026114207506179793,
+     -0.015369191765785217,
+     -0.004624176025390614,
+     0.0061208397150039895,
+     0.016865855455398565,
+     0.02761087119579317,
+     0.038355886936187744,
+     0.04910090267658235,
+     0.05984591841697695,
+     0.07059093415737153,
+     0.08133594989776616,
+     0.0920809656381607,
+     0.10282598137855531,
+     0.11357099711894991,
+     0.12431601285934452,
+     0.13506102859973912,
+     0.14580604434013367
+    ]
+   }
+  },
+  {
+   "dim": "state[1]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -0.29457300901412964,
+   "p01": -0.25978428691625594,
+   "median": -0.055636974051594734,
+   "p99": 0.29066365867853167,
+   "max": 0.33216384053230286,
+   "histogram": {
+    "counts": [
+     65,
+     1659,
+     6068,
+     3492,
+     1558,
+     1123,
+     964,
+     1058,
+     5035,
+     8427,
+     2970,
+     2398,
+     2440,
+     3502,
+     2477,
+     919,
+     894,
+     900,
+     904,
+     902,
+     908,
+     923,
+     963,
+     1129,
+     2197,
+     4573,
+     5453,
+     2392,
+     607,
+     84
+    ],
+    "edges": [
+     -0.29457300901412964,
+     -0.2736817806959152,
+     -0.2527905523777008,
+     -0.23189932405948638,
+     -0.21100809574127197,
+     -0.19011686742305756,
+     -0.16922563910484312,
+     -0.1483344107866287,
+     -0.1274431824684143,
+     -0.10655195415019988,
+     -0.08566072583198547,
+     -0.06476949751377103,
+     -0.043878269195556596,
+     -0.022987040877342213,
+     -0.0020958125591277743,
+     0.01879541575908661,
+     0.03968664407730105,
+     0.060577872395515486,
+     0.08146910071372987,
+     0.10236032903194431,
+     0.12325155735015869,
+     0.14414278566837313,
+     0.16503401398658757,
+     0.18592524230480195,
+     0.20681647062301645,
+     0.22770769894123077,
+     0.2485989272594452,
+     0.26949015557765965,
+     0.2903813838958741,
+     0.31127261221408853,
+     0.33216384053230286
+    ]
+   }
+  },
+  {
+   "dim": "state[2]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": 0.008128180168569088,
+   "p01": 0.009925739830359817,
+   "median": 0.22100680321455002,
+   "p99": 0.3370887073874472,
+   "max": 0.3857804834842682,
+   "histogram": {
+    "counts": [
+     2057,
+     493,
+     701,
+     975,
+     1067,
+     1186,
+     1129,
+     1705,
+     2480,
+     1709,
+     1739,
+     2372,
+     2636,
+     3117,
+     3476,
+     3406,
+     3581,
+     4044,
+     4880,
+     7835,
+     5782,
+     3240,
+     2342,
+     2009,
+     1421,
+     853,
+     459,
+     176,
+     65,
+     49
+    ],
+    "edges": [
+     0.008128180168569088,
+     0.02071659027909239,
+     0.033305000389615695,
+     0.045893410500138995,
+     0.0584818206106623,
+     0.07107023072118561,
+     0.0836586408317089,
+     0.09624705094223221,
+     0.10883546105275552,
+     0.12142387116327882,
+     0.13401228127380213,
+     0.14660069138432544,
+     0.15918910149484872,
+     0.17177751160537202,
+     0.18436592171589533,
+     0.19695433182641864,
+     0.20954274193694195,
+     0.22213115204746525,
+     0.23471956215798856,
+     0.24730797226851187,
+     0.2598963823790352,
+     0.2724847924895585,
+     0.2850732026000818,
+     0.2976616127106051,
+     0.31025002282112835,
+     0.32283843293165165,
+     0.33542684304217496,
+     0.34801525315269827,
+     0.3606036632632216,
+     0.3731920733737449,
+     0.3857804834842682
+    ]
+   }
+  },
+  {
+   "dim": "state[3]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": 2.2890501022338867,
+   "p01": 2.7545341420173646,
+   "median": 3.1267822980880737,
+   "p99": 3.2611824750900267,
+   "max": 3.4003844261169434,
+   "histogram": {
+    "counts": [
+     8,
+     5,
+     3,
+     3,
+     4,
+     11,
+     11,
+     14,
+     33,
+     116,
+     111,
+     191,
+     277,
+     384,
+     505,
+     641,
+     551,
+     642,
+     1159,
+     2227,
+     5400,
+     10333,
+     23335,
+     12995,
+     5284,
+     1814,
+     637,
+     195,
+     65,
+     30
+    ],
+    "edges": [
+     2.2890501022338867,
+     2.3260945796966555,
+     2.3631390571594237,
+     2.4001835346221925,
+     2.4372280120849608,
+     2.4742724895477295,
+     2.5113169670104982,
+     2.5483614444732665,
+     2.5854059219360352,
+     2.6224503993988035,
+     2.6594948768615723,
+     2.696539354324341,
+     2.7335838317871093,
+     2.770628309249878,
+     2.8076727867126463,
+     2.844717264175415,
+     2.8817617416381838,
+     2.918806219100952,
+     2.955850696563721,
+     2.992895174026489,
+     3.029939651489258,
+     3.0669841289520265,
+     3.104028606414795,
+     3.1410730838775636,
+     3.178117561340332,
+     3.2151620388031006,
+     3.2522065162658693,
+     3.2892509937286376,
+     3.326295471191406,
+     3.3633399486541746,
+     3.4003844261169434
+    ]
+   }
+  },
+  {
+   "dim": "state[4]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -1.883241891860962,
+   "p01": -1.3996034812927245,
+   "median": -0.1227763406932354,
+   "p99": 0.32092821151018125,
+   "max": 0.7954911589622498,
+   "histogram": {
+    "counts": [
+     10,
+     45,
+     58,
+     104,
+     252,
+     516,
+     681,
+     702,
+     677,
+     498,
+     547,
+     519,
+     545,
+     872,
+     1897,
+     2297,
+     3736,
+     5215,
+     7712,
+     9867,
+     14352,
+     9866,
+     2985,
+     1668,
+     970,
+     259,
+     100,
+     9,
+     7,
+     18
+    ],
+    "edges": [
+     -1.883241891860962,
+     -1.7939507901668548,
+     -1.7046596884727478,
+     -1.6153685867786407,
+     -1.5260774850845338,
+     -1.4367863833904266,
+     -1.3474952816963195,
+     -1.2582041800022123,
+     -1.1689130783081054,
+     -1.0796219766139985,
+     -0.9903308749198914,
+     -0.9010397732257842,
+     -0.8117486715316771,
+     -0.7224575698375701,
+     -0.633166468143463,
+     -0.5438753664493561,
+     -0.45458426475524893,
+     -0.3652931630611418,
+     -0.27600206136703487,
+     -0.18671095967292772,
+     -0.0974198579788208,
+     -0.008128756284713656,
+     0.08116234540939349,
+     0.17045344710350063,
+     0.2597445487976078,
+     0.3490356504917145,
+     0.4383267521858216,
+     0.5276178538799288,
+     0.6169089555740359,
+     0.706200057268143,
+     0.7954911589622498
+    ]
+   }
+  },
+  {
+   "dim": "state[5]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -1.0600427389144897,
+   "p01": -0.6867720144987106,
+   "median": -0.09393778070807457,
+   "p99": 0.4037663781642913,
+   "max": 0.6642207503318787,
+   "histogram": {
+    "counts": [
+     6,
+     38,
+     40,
+     76,
+     128,
+     216,
+     320,
+     600,
+     747,
+     1186,
+     1521,
+     2060,
+     2791,
+     4215,
+     4943,
+     6904,
+     10893,
+     10412,
+     6826,
+     4277,
+     3047,
+     2001,
+     1467,
+     851,
+     507,
+     424,
+     178,
+     122,
+     105,
+     83
+    ],
+    "edges": [
+     -1.0600427389144897,
+     -1.002567289272944,
+     -0.9450918396313985,
+     -0.8876163899898529,
+     -0.8301409403483073,
+     -0.7726654907067616,
+     -0.7151900410652161,
+     -0.6577145914236704,
+     -0.6002391417821249,
+     -0.5427636921405792,
+     -0.4852882424990336,
+     -0.42781279285748797,
+     -0.37033734321594236,
+     -0.31286189357439675,
+     -0.25538644393285115,
+     -0.19791099429130554,
+     -0.14043554464975994,
+     -0.08296009500821433,
+     -0.025484645366668612,
+     0.03199080427487688,
+     0.0894662539164226,
+     0.1469417035579681,
+     0.2044171531995138,
+     0.2618926028410593,
+     0.319368052482605,
+     0.3768435021241505,
+     0.43431895176569624,
+     0.49179440140724173,
+     0.5492698510487874,
+     0.606745300690333,
+     0.6642207503318787
+    ]
+   }
+  },
+  {
+   "dim": "state[6]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": 0.0006495157140307128,
+   "p01": 0.008197814421728254,
+   "median": 0.029581583105027676,
+   "p99": 0.039891827926039694,
+   "max": 0.04104341194033623,
+   "histogram": {
+    "counts": [
+     235,
+     95,
+     99,
+     34,
+     87,
+     229,
+     183,
+     152,
+     231,
+     721,
+     857,
+     1943,
+     4165,
+     5001,
+     4015,
+     3424,
+     2824,
+     1958,
+     2533,
+     1721,
+     2018,
+     2218,
+     1385,
+     1005,
+     1325,
+     644,
+     563,
+     1334,
+     18209,
+     7776
+    ],
+    "edges": [
+     0.0006495157140307128,
+     0.00199597892157423,
+     0.003342442129117747,
+     0.004688905336661264,
+     0.006035368544204781,
+     0.007381831751748298,
+     0.008728294959291815,
+     0.010074758166835333,
+     0.01142122137437885,
+     0.012767684581922366,
+     0.014114147789465884,
+     0.015460610997009402,
+     0.016807074204552918,
+     0.018153537412096434,
+     0.019500000619639954,
+     0.02084646382718347,
+     0.022192927034726986,
+     0.023539390242270503,
+     0.02488585344981402,
+     0.02623231665735754,
+     0.027578779864901055,
+     0.02892524307244457,
+     0.03027170627998809,
+     0.03161816948753161,
+     0.03296463269507512,
+     0.03431109590261864,
+     0.035657559110162156,
+     0.03700402231770567,
+     0.038350485525249195,
+     0.03969694873279271,
+     0.04104341194033623
+    ]
+   }
+  },
+  {
+   "dim": "state[7]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -0.041782498359680176,
+   "p01": -0.04015838988125324,
+   "median": -0.032760195434093475,
+   "p99": -0.009106044843792932,
+   "max": -0.00018117300351150334,
+   "histogram": {
+    "counts": [
+     383,
+     23234,
+     4174,
+     1520,
+     1117,
+     2050,
+     1655,
+     1711,
+     2252,
+     1912,
+     1983,
+     2533,
+     3106,
+     2596,
+     2025,
+     2716,
+     5008,
+     2213,
+     2508,
+     614,
+     563,
+     149,
+     174,
+     178,
+     137,
+     71,
+     35,
+     72,
+     97,
+     198
+    ],
+    "edges": [
+     -0.041782498359680176,
+     -0.040395787514474556,
+     -0.03900907666926893,
+     -0.03762236582406331,
+     -0.03623565497885769,
+     -0.03484894413365206,
+     -0.03346223328844644,
+     -0.032075522443240814,
+     -0.030688811598035194,
+     -0.029302100752829574,
+     -0.02791538990762395,
+     -0.026528679062418327,
+     -0.025141968217212707,
+     -0.023755257372007083,
+     -0.02236854652680146,
+     -0.02098183568159584,
+     -0.019595124836390216,
+     -0.018208413991184592,
+     -0.016821703145978972,
+     -0.015434992300773349,
+     -0.014048281455567725,
+     -0.012661570610362105,
+     -0.011274859765156482,
+     -0.009888148919950858,
+     -0.008501438074745238,
+     -0.007114727229539611,
+     -0.005728016384333991,
+     -0.004341305539128371,
+     -0.0029545946939227435,
+     -0.0015678838487171234,
+     -0.00018117300351150334
+    ]
+   }
+  }
+ ],
+ "action_per_dim": [
+  {
+   "dim": "action[0]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -0.8839285969734192,
+   "p01": -0.5383928418159485,
+   "median": 0.013392857275903225,
+   "p99": 0.8464285731315613,
+   "max": 0.9375,
+   "histogram": {
+    "counts": [
+     3,
+     14,
+     39,
+     119,
+     238,
+     384,
+     712,
+     1012,
+     1358,
+     1845,
+     2190,
+     2656,
+     3495,
+     4276,
+     16155,
+     5150,
+     5477,
+     5291,
+     4608,
+     3450,
+     2017,
+     1285,
+     825,
+     604,
+     542,
+     613,
+     703,
+     869,
+     682,
+     372
+    ],
+    "edges": [
+     -0.8839285969734192,
+     -0.8232143104076386,
+     -0.7625000238418579,
+     -0.7017857372760773,
+     -0.6410714507102966,
+     -0.580357164144516,
+     -0.5196428775787354,
+     -0.45892859101295475,
+     -0.3982143044471741,
+     -0.3375000178813935,
+     -0.2767857313156128,
+     -0.2160714447498322,
+     -0.1553571581840516,
+     -0.0946428716182709,
+     -0.0339285850524903,
+     0.026785701513290405,
+     0.087499988079071,
+     0.1482142746448516,
+     0.2089285612106322,
+     0.269642847776413,
+     0.3303571343421936,
+     0.3910714209079742,
+     0.4517857074737548,
+     0.5124999940395354,
+     0.573214280605316,
+     0.6339285671710968,
+     0.6946428537368774,
+     0.755357140302658,
+     0.8160714268684386,
+     0.8767857134342192,
+     0.9375
+    ]
+   }
+  },
+  {
+   "dim": "action[1]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -0.9375,
+   "p01": -0.8758928775787354,
+   "median": 0.0,
+   "p99": 0.84375,
+   "max": 0.8919642567634583,
+   "histogram": {
+    "counts": [
+     661,
+     748,
+     862,
+     730,
+     498,
+     545,
+     668,
+     923,
+     1020,
+     1362,
+     1336,
+     1669,
+     2029,
+     2797,
+     3749,
+     17278,
+     3878,
+     2585,
+     1770,
+     1374,
+     1124,
+     959,
+     910,
+     919,
+     962,
+     995,
+     1304,
+     2592,
+     9180,
+     1557
+    ],
+    "edges": [
+     -0.9375,
+     -0.8765178581078847,
+     -0.8155357162157695,
+     -0.7545535743236542,
+     -0.693571432431539,
+     -0.6325892905394237,
+     -0.5716071486473083,
+     -0.5106250067551931,
+     -0.4496428648630778,
+     -0.38866072297096255,
+     -0.3276785810788473,
+     -0.266696439186732,
+     -0.20571429729461665,
+     -0.1447321554025014,
+     -0.08375001351038613,
+     -0.022767871618270874,
+     0.038214270273844386,
+     0.09919641216595965,
+     0.1601785540580749,
+     0.22116069595019017,
+     0.2821428378423054,
+     0.3431249797344207,
+     0.40410712162653595,
+     0.4650892635186512,
+     0.5260714054107667,
+     0.587053547302882,
+     0.6480356891949972,
+     0.7090178310871125,
+     0.7699999729792277,
+     0.830982114871343,
+     0.8919642567634583
+    ]
+   }
+  },
+  {
+   "dim": "action[2]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -0.9375,
+   "p01": -0.9375,
+   "median": 0.0,
+   "p99": 0.9375,
+   "max": 0.9375,
+   "histogram": {
+    "counts": [
+     1275,
+     838,
+     1331,
+     2104,
+     2398,
+     2517,
+     2623,
+     2238,
+     1994,
+     1777,
+     1684,
+     1719,
+     1953,
+     2392,
+     3034,
+     13938,
+     3726,
+     2995,
+     2625,
+     2026,
+     1627,
+     1451,
+     1123,
+     786,
+     693,
+     677,
+     635,
+     754,
+     841,
+     3210
+    ],
+    "edges": [
+     -0.9375,
+     -0.875,
+     -0.8125,
+     -0.75,
+     -0.6875,
+     -0.625,
+     -0.5625,
+     -0.5,
+     -0.4375,
+     -0.375,
+     -0.3125,
+     -0.25,
+     -0.1875,
+     -0.125,
+     -0.0625,
+     0.0,
+     0.0625,
+     0.125,
+     0.1875,
+     0.25,
+     0.3125,
+     0.375,
+     0.4375,
+     0.5,
+     0.5625,
+     0.625,
+     0.6875,
+     0.75,
+     0.8125,
+     0.875,
+     0.9375
+    ]
+   }
+  },
+  {
+   "dim": "action[3]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -0.15000000596046448,
+   "p01": -0.06964285671710968,
+   "median": 0.0,
+   "p99": 0.08142857253551483,
+   "max": 0.17678570747375488,
+   "histogram": {
+    "counts": [
+     5,
+     7,
+     14,
+     29,
+     53,
+     150,
+     299,
+     469,
+     757,
+     1281,
+     1896,
+     2760,
+     4208,
+     39541,
+     4548,
+     3250,
+     2508,
+     1770,
+     1389,
+     737,
+     546,
+     329,
+     188,
+     105,
+     63,
+     38,
+     23,
+     12,
+     6,
+     3
+    ],
+    "edges": [
+     -0.15000000596046448,
+     -0.13910714884599049,
+     -0.12821429173151652,
+     -0.11732143461704253,
+     -0.10642857750256857,
+     -0.09553572038809457,
+     -0.0846428632736206,
+     -0.07375000615914662,
+     -0.06285714904467264,
+     -0.051964291930198664,
+     -0.041071434815724686,
+     -0.03017857770125071,
+     -0.019285720586776717,
+     -0.008392863472302753,
+     0.0024999936421712388,
+     0.013392850756645203,
+     0.024285707871119194,
+     0.035178564985593186,
+     0.04607142210006715,
+     0.05696427921454114,
+     0.0678571363290151,
+     0.0787499934434891,
+     0.08964285055796306,
+     0.10053570767243702,
+     0.11142856478691104,
+     0.12232142190138501,
+     0.13321427901585897,
+     0.144107136130333,
+     0.15499999324480696,
+     0.16589285035928092,
+     0.17678570747375488
+    ]
+   }
+  },
+  {
+   "dim": "action[4]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -0.29035714268684387,
+   "p01": -0.11678571254014969,
+   "median": 0.0,
+   "p99": 0.14892856776714325,
+   "max": 0.35035714507102966,
+   "histogram": {
+    "counts": [
+     2,
+     2,
+     2,
+     10,
+     9,
+     54,
+     129,
+     384,
+     865,
+     1590,
+     2761,
+     4141,
+     6233,
+     28366,
+     6531,
+     5330,
+     3974,
+     2822,
+     1698,
+     1059,
+     547,
+     248,
+     127,
+     48,
+     36,
+     9,
+     0,
+     3,
+     2,
+     2
+    ],
+    "edges": [
+     -0.29035714268684387,
+     -0.2689999997615814,
+     -0.24764285683631898,
+     -0.2262857139110565,
+     -0.20492857098579406,
+     -0.18357142806053162,
+     -0.16221428513526914,
+     -0.1408571422100067,
+     -0.11949999928474425,
+     -0.0981428563594818,
+     -0.07678571343421936,
+     -0.05542857050895689,
+     -0.034071427583694414,
+     -0.012714284658431996,
+     0.008642858266830478,
+     0.030000001192092896,
+     0.05135714411735537,
+     0.07271428704261784,
+     0.09407142996788026,
+     0.11542857289314273,
+     0.13678571581840515,
+     0.15814285874366762,
+     0.1795000016689301,
+     0.20085714459419252,
+     0.22221428751945504,
+     0.2435714304447174,
+     0.2649285733699799,
+     0.28628571629524235,
+     0.3076428592205048,
+     0.3290000021457673,
+     0.35035714507102966
+    ]
+   }
+  },
+  {
+   "dim": "action[5]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -0.32892856001853943,
+   "p01": -0.15964286029338837,
+   "median": 0.0,
+   "p99": 0.0867857113480568,
+   "max": 0.1810714304447174,
+   "histogram": {
+    "counts": [
+     6,
+     12,
+     7,
+     12,
+     41,
+     55,
+     79,
+     88,
+     160,
+     222,
+     322,
+     480,
+     740,
+     1219,
+     2121,
+     3169,
+     4825,
+     6378,
+     8244,
+     30082,
+     3521,
+     2086,
+     1339,
+     821,
+     523,
+     272,
+     100,
+     42,
+     11,
+     7
+    ],
+    "edges": [
+     -0.32892856001853943,
+     -0.31192856033643085,
+     -0.2949285606543223,
+     -0.27792856097221375,
+     -0.26092856129010517,
+     -0.2439285616079966,
+     -0.22692856192588806,
+     -0.20992856224377948,
+     -0.19292856256167093,
+     -0.17592856287956238,
+     -0.1589285631974538,
+     -0.14192856351534525,
+     -0.1249285638332367,
+     -0.10792856415112811,
+     -0.09092856446901956,
+     -0.07392856478691101,
+     -0.05692856510480243,
+     -0.03992856542269385,
+     -0.022928565740585327,
+     -0.0059285660584767474,
+     0.011071433623631832,
+     0.028071433305740356,
+     0.045071432987848936,
+     0.062071432669957516,
+     0.07907143235206604,
+     0.09607143203417462,
+     0.1130714317162832,
+     0.13007143139839178,
+     0.1470714310805003,
+     0.16407143076260888,
+     0.1810714304447174
+    ]
+   }
+  },
+  {
+   "dim": "action[6]",
+   "missing_nan": 0,
+   "inf": 0,
+   "min": -1.0,
+   "p01": -1.0,
+   "median": 1.0,
+   "p99": 1.0,
+   "max": 1.0,
+   "histogram": {
+    "counts": [
+     31100,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     35884
+    ],
+    "edges": [
+     -1.0,
+     -0.9333333333333333,
+     -0.8666666666666667,
+     -0.8,
+     -0.7333333333333334,
+     -0.6666666666666667,
+     -0.6,
+     -0.5333333333333333,
+     -0.4666666666666667,
+     -0.4,
+     -0.33333333333333337,
+     -0.2666666666666667,
+     -0.19999999999999996,
+     -0.1333333333333333,
+     -0.06666666666666665,
+     0.0,
+     0.06666666666666665,
+     0.1333333333333333,
+     0.19999999999999996,
+     0.2666666666666666,
+     0.33333333333333326,
+     0.3999999999999999,
+     0.46666666666666656,
+     0.5333333333333332,
+     0.6000000000000001,
+     0.6666666666666667,
+     0.7333333333333334,
+     0.8,
+     0.8666666666666667,
+     0.9333333333333333,
+     1.0
+    ]
+   }
+  }
+ ],
+ "episode_duration": {
+  "frames": {
+   "min": 114,
+   "median": 146.0,
+   "max": 254,
+   "mean": 147.5418502202643
+  },
+  "seconds_at_labeled_fps": {
+   "min": 11.4,
+   "median": 14.6,
+   "max": 25.4
+  },
+  "histogram": {
+   "counts": [
+    11,
+    46,
+    66,
+    66,
+    56,
+    75,
+    56,
+    37,
+    16,
+    10,
+    3,
+    4,
+    2,
+    1,
+    1,
+    3,
+    0,
+    0,
+    0,
+    1
+   ],
+   "edges": [
+    114.0,
+    121.0,
+    128.0,
+    135.0,
+    142.0,
+    149.0,
+    156.0,
+    163.0,
+    170.0,
+    177.0,
+    184.0,
+    191.0,
+    198.0,
+    205.0,
+    212.0,
+    219.0,
+    226.0,
+    233.0,
+    240.0,
+    247.0,
+    254.0
+   ]
+  }
+ },
+ "timestamps": {
+  "max_abs_interval_error_s": 1.5258789062555511e-06,
+  "min_interval_s": 0.09999847412109375,
+  "max_interval_s": 0.10000038146972656
+ },
+ "video_sync": {
+  "sampling": "all frames",
+  "tolerance_s": 0.0001,
+  "cameras": {
+   "observation.images.image": {
+    "episodes": 454,
+    "undecodable": 0,
+    "frames_checked": 66984,
+    "max_abs_offset_s": 7.629396350239404e-07,
+    "median_signed_offset_s_max_over_episodes": 2.2737367544323206e-13,
+    "frames_over_tolerance": 0,
+    "episodes_segment_ne_table": 0
+   },
+   "observation.images.image2": {
+    "episodes": 454,
+    "undecodable": 0,
+    "frames_checked": 66984,
+    "max_abs_offset_s": 7.629396350239404e-07,
+    "median_signed_offset_s_max_over_episodes": 2.2737367544323206e-13,
+    "frames_over_tolerance": 0,
+    "episodes_segment_ne_table": 0
+   }
+  }
+ },
+ "near_duplicates": {
+  "method": "nearest-neighbour RMS distance of state+action trajectories resampled to 32 points, each dim scaled by its global std",
+  "nn_distance_median_mad": [
+   0.5352033699036184,
+   0.06518461825485292
+  ],
+  "nn_distance_min": 0.33966090089186396,
+  "flagged": {}
+ },
+ "eef_path_length_median_mad_by_task": {
+  "20": [
+   1.0263825196424707,
+   0.04277543149721097
+  ],
+  "21": [
+   1.196634604937496,
+   0.04529594410253934
+  ],
+  "22": [
+   1.052632825495694,
+   0.053921822059282976
+  ],
+  "23": [
+   1.0335452586849532,
+   0.046084718713720996
+  ],
+  "24": [
+   1.2630846402838736,
+   0.045473124774148
+  ],
+  "25": [
+   1.1906882706035156,
+   0.03322335117510811
+  ],
+  "26": [
+   1.0051338787682624,
+   0.03719976111210621
+  ],
+  "27": [
+   1.3340823258866816,
+   0.03685095647362058
+  ],
+  "28": [
+   1.0421971839379656,
+   0.053245503233096625
+  ],
+  "29": [
+   1.3572096266706712,
+   0.03561965470770634
+  ]
+ },
+ "length_median_mad_by_task": {
+  "20": [
+   133.0,
+   9.0
+  ],
+  "21": [
+   150.0,
+   7.0
+  ],
+  "22": [
+   138.0,
+   9.0
+  ],
+  "23": [
+   137.5,
+   9.0
+  ],
+  "24": [
+   153.0,
+   4.5
+  ],
+  "25": [
+   140.0,
+   6.0
+  ],
+  "26": [
+   128.0,
+   4.0
+  ],
+  "27": [
+   154.0,
+   5.0
+  ],
+  "28": [
+   139.5,
+   8.5
+  ],
+  "29": [
+   158.0,
+   5.5
+  ]
+ },
+ "splits": {
+  "train": 374,
+  "val": 30,
+  "test": 50,
+  "excluded": 0,
+  "max_train_demos_per_task": 34,
+  "train_per_task": {
+   "20": 37,
+   "21": 37,
+   "22": 37,
+   "23": 38,
+   "24": 36,
+   "25": 37,
+   "26": 39,
+   "27": 37,
+   "28": 34,
+   "29": 42
+  }
+ },
+ "figures": [
+  "reports/figures/validation/frames_ep807.png",
+  "reports/figures/validation/frames_ep866.png",
+  "reports/figures/validation/state_trajectories_task20.png",
+  "reports/figures/validation/action_histograms.png",
+  "reports/figures/validation/state_histograms.png",
+  "reports/figures/validation/episode_lengths.png",
+  "reports/figures/validation/issues_per_rule.png",
+  "reports/figures/validation/sync_offsets.png"
+ ],
+ "timing_s": {
+  "load": 4.3,
+  "context_and_video": 61.2
+ },
+ "versions": {
+  "lerobot": "0.7.0",
+  "torch": "2.15.0",
+  "torchvision": "0.29.2",
+  "transformers": "5.22.2",
+  "accelerate": "1.16.0",
+  "huggingface-hub": "2.4.0",
+  "safetensors": "0.8.0",
+  "numpy": "2.2.6",
+  "num2words": "0.5.14",
+  "torchcodec": "0.17.0",
+  "av": "15.1.0",
+  "pytest": "9.2.0"
+ }
+}

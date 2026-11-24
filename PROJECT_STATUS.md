@@ -1,6 +1,6 @@
 # PROJECT_STATUS — RobotBoot
 
-_Last updated: 2026-11-24 (Spec 02 done, awaiting approval)_
+_Last updated: 2026-11-24 (Spec 03 done, awaiting approval)_
 
 Every number in this file is labeled **[measured]**, **[estimated]** or **[illustrative]**.
 
@@ -12,8 +12,8 @@ Every number in this file is labeled **[measured]**, **[estimated]** or **[illus
 |---|---|---|---|---|
 | 00 | Rules, context, plan | Approved | 2026-11-24 | in chat |
 | 01 | Environment and model check | Approved | 2026-11-24 | in chat; `learning/spec01_environment_and_model/` |
-| 02 | Dataset selection (A/B decision) | Awaiting approval (Option B: LIBERO-Object) | 2026-11-24 | in chat; `learning/spec02_dataset_selection/` |
-| 03 | Ingestion, validation, frozen splits | Not started | | |
+| 02 | Dataset selection (A/B decision) | Approved (Option B: LIBERO-Object) | 2026-11-24 | in chat; `learning/spec02_dataset_selection/` |
+| 03 | Ingestion, validation, frozen splits | Awaiting approval | 2026-11-24 | `reports/validation_summary.md`; `learning/spec03_validation_and_splits/` |
 | 04 | Robot config and compatibility | Not started | | |
 | 05 | Baseline evaluation | Not started | | |
 | 06 | Fine-tune | Not started | | |
@@ -62,7 +62,7 @@ Source of truth: `uv.lock`; snapshot in `docs/env_versions.txt` [measured].
 | Pretrained checkpoint | `lerobot/smolvla_base` | `5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6` | `configs/checkpoint.yaml` |
 | VLM backbone | `HuggingFaceTB/SmolVLM2-500M-Video-Instruct` | `4cde9d208e19519c36917aa170fffc7e381aa0ad` | `configs/checkpoint.yaml` |
 | Dataset | `lerobot/libero` (LIBERO-Object: episodes 807–1260) | `a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4` | `configs/dataset.yaml` |
-| Splits | n/a | splits hash: | `splits.json` |
+| Splits (frozen 2026-11-24) | seed 0, per-task 5 test / 3 val | SHA-256 `dce7b895bc5b042b…` | `splits.json` |
 
 ## 5. Decisions and why
 
@@ -84,6 +84,11 @@ Source of truth: `uv.lock`; snapshot in `docs/env_versions.txt` [measured].
 | 14 | 02 | **Option B: `lerobot/libero`, LIBERO-Object suite (task_index 20–29, episodes 807–1260)** | User preferred LIBERO, small downloads, and alignment with Neuromorphic (YC S26, embodiment-agnostic robot brain). It's a new embodiment (Panda, delta-EEF actions) vs SO-100 pretraining; sim success rates are possible; 565 MB; most demos/task (42–50) of the 4 suites. Suites identified by task text + contiguous episode ranges |
 | 15 | 02 | Demo-count conditions become **per task: 0/5/10/25/max-common (≈34)**; 50 per task is infeasible | 42–50 demos per task minus ~5 test + 3 val. Final numbers set in Spec 03 (splits) and pre-registered in Spec 07 |
 | 16 | 02 | Video timestamp audit picks frames exactly as LeRobot's loader does (`round(t·fps)`) | A first version using "frame displayed at t" reported 0.1 s offsets that were float32-rounding artifacts of the method, not data problems |
+| 17 | 03 | 18 rules: Spec 03's 14 plus E08 (video misaligned/dropped → ERROR), E09 (task outside suite), E10 (broken episode boundary), W08 (non-binary gripper) | E08: LeRobot's loader raises on any frame beyond 1e-4 s, so a dropped/misaligned frame is fatal for training, not a "small allowed count". E09/E10/W08 guard facts measured in Spec 02 |
+| 18 | 03 | Timing tolerance = LeRobot's own `tolerance_s` (1e-4 s); outlier rules use median/MAD modified z > 3.5 **within each task** | Flag exactly what LeRobot would reject; task lengths differ (medians 128–158 frames) |
+| 19 | 03 | Video sync checks **every** frame of both cameras (133,968), not a sample | Takes ~70 s on the M1 [measured] |
+| 20 | 03 | **Frozen split:** per task 5 test + 3 val, rest train; seed 0; split by episode (no session metadata in LIBERO); near-duplicate groups kept in one split; ERROR episodes excluded. Result 374 / 30 / 50 | Per-task stratification matches the per-task demo-count experiment. **Max feasible demo count = 34 per task** (task 28 has 34 train episodes) |
+| 21 | 03 | Warned episodes (W03 retries, W04 z-saturation) stay in train/val/test | Warnings are review items, not defects; frame strips show W03 = re-grasp retries, W04 = teleop device saturating at 0.9375 |
 
 ## 6. Open issues
 
@@ -93,7 +98,7 @@ Source of truth: `uv.lock`; snapshot in `docs/env_versions.txt` [measured].
 | 2 | Spec 00 | No CUDA; 8 GiB RAM already swapping. Training in Specs 06–07 will run on Kaggle; step budget set from the Spec 06 smoke-test timing | Decided (Kaggle); limits to verify |
 | 3 | Spec 01 | **Checkpoint ships no normalization stats for `observation.state`/`action`** (only `so100*.buffer.action.*`), so normalize/unnormalize are silent no-ops; outputs are not in joint units | Open: decide stats source in Spec 05/06 (train-split stats); see `docs/model_io.md#normalization` |
 | 4 | Spec 01 | Camera slot semantics (`camera1..3` = which views?) not documented in the checkpoint | Open: resolve in Spec 02/04 |
-| 5 | Spec 01 | Instructions over 48 tokens are truncated silently | Open: check dataset task lengths in Spec 02/03 |
+| 5 | Spec 01 | Instructions over 48 tokens are truncated silently | Resolved for LIBERO-Object: 11–13 tokens (Spec 02) |
 | 6 | Spec 01 | Inference ≈1.15 s per 50-step chunk on MPS; at 30 fps a chunk covers 1.67 s | Note for Spec 05 compute and 08B |
 | 7 | Spec 02 | **exFAT drive breaks LeRobot datasets**: macOS writes a `._<name>` twin (stores `com.apple.provenance`) next to every file; LeRobot globs `*/*.parquet` (`datasets/io_utils.py:76`) and Python's pathlib glob matches these hidden files [measured on ANOUSHKA] | Resolved: storage moved to the internal disk (decision 13). User may delete the old copies on ANOUSHKA |
 | 8 | Spec 02 | PyAV bundles its own ffmpeg libs (libavdevice 61) while TorchCodec uses Homebrew ffmpeg 9.1 (libavdevice 63); macOS warns of duplicate classes when both load | Monitored: TorchCodec decoded 10,756 sampled frames + all plotted frames without error [measured]; warning persists |
@@ -102,12 +107,15 @@ Source of truth: `uv.lock`; snapshot in `docs/env_versions.txt` [measured].
 | 11 | Spec 02 | Sim flips images (`libero.py:58`); dataset frames look upright. Same orientation as sim? | Open: check when the sim runs (Kaggle, Spec 05) |
 | 12 | Spec 02 | LIBERO rollouts need Linux (LeRobot docs); headless rendering on Kaggle unverified | Open: Spec 05 |
 | 13 | Spec 02 | `meta/stats.json` covers all 1,693 episodes (incl. future test episodes) | Rule: compute normalization stats from the train split only (Spec 05/06) |
+| 14 | Spec 03 | 109 episodes hold an action dim (mostly z) at the device max 0.9375 for ≥ 1 s (W04); 4.6 % of all frames sit exactly at 0.9375 | Kept. Note for Spec 06: the policy will learn saturated z commands |
+| 15 | Spec 03 | No session metadata: consecutive demos may be correlated, so test leakage via "similar" (not duplicate) demos cannot be ruled out. Nearest-neighbour check found no near-duplicates (min distance 0.34 vs median 0.535) | Documented residual risk |
+| 16 | Spec 03 | Validation checks timing/decodability, not image content (black/frozen/occluded frames) | Known limit; frame strips spot-checked |
 
 ## 7. Not yet demonstrated
 
 - Inference on real dataset frames; action values in physical units (normalization still open).
 - LIBERO simulation running anywhere (Mac can't; Kaggle untested).
-- Any training, dataset, evaluation metric or task success.
+- Any training, evaluation metric or task success.
 
 ## 8. Measured results
 _Only measured numbers, each with the file it came from._
@@ -120,3 +128,7 @@ _Only measured numbers, each with the file it came from._
 | LIBERO-Object subset | 454 episodes, 66,984 frames, 10 tasks (42–50 eps each), lengths 114/146/254 frames | `reports/dataset_inspection.json` |
 | Timestamp / video sync | 0 non-monotonic episodes; max interval error 1.5 µs; max video offset 7.6e-7 s (5,378 sampled frames per camera) | `reports/dataset_inspection.json` |
 | Action semantics | corr(action, Δstate) 0.93/0.99/0.97 (dims 0–2); gripper ±1, +1 = close | `reports/dataset_inspection.json` |
+| Validation (18 rules) | 454/454 valid (0 ERRORs); warnings only: W03 22 episodes, W04 109 episodes (128 distinct) | `reports/validation_summary.md` |
+| Video sync, all frames | 66,984 frames per camera; max offset 7.63e-7 s; 0 over 1e-4 s; 0 segment/table length mismatches | `reports/validation_report.json` |
+| Frozen split | train 374 / val 30 / test 50 / excluded 0; train per task 34–42 → max 34 demos per task | `splits.json` |
+| Corruption tests | 35 passed (each injected corruption caught by the expected rule and severity) | `tests/test_validation.py`, `tests/test_splits.py` |

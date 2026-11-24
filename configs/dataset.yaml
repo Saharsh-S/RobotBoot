@@ -21,3 +21,21 @@ sim:
 rename_map:
   observation.images.image: observation.images.camera1    # agentview (third person)
   observation.images.image2: observation.images.camera2   # robot0_eye_in_hand (wrist)
+
+# What every episode must look like (Spec 03 validation, docs/validation_rules.md).
+expected:
+  state_dim: 8
+  action_dim: 7
+  cameras: [observation.images.image, observation.images.image2]
+  # Hard action bounds: LeRobot's LIBERO env action_space = Box(-1, 1, shape=(7,))
+  # (lerobot/sim/integrations/libero.py: ACTION_LOW/ACTION_HIGH, lines 131-133, 290-292).
+  action_low: -1.0
+  action_high: 1.0
+  gripper_action_index: 6        # binary +1 close / -1 open (docs/dataset_schema.md, measured)
+  eef_position_state_indices: [0, 1, 2]
+
+# Frozen split (Spec 03). Stratified by task; no session metadata exists in LIBERO.
+split:
+  seed: 0
+  test_per_task: 5
+  val_per_task: 3
