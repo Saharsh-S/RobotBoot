@@ -114,3 +114,57 @@ def load_policy(spec: CheckpointSpec | None = None, device: str = "mps") -> Load
         postprocessor_overrides={"device_processor": {"device": "cpu"}},
     )
     return LoadedPolicy(policy, preprocessor, postprocessor, cfg, cfg.vlm_model_name)
+
+
+def load_policy_for_robot(
+    *,
+    input_features: dict,
+    output_features: dict,
+    rename_map: dict[str, str],
+    stats: dict,
+    device: str = "mps",
+    checkpoint_dir: str | Path | None = None,
+    spec: CheckpointSpec | None = None,
+) -> LoadedPolicy:
+    """Load SmolVLA for a specific robot/dataset with the SAME processing everywhere (Specs 05-07).
+
+    - weights: the pinned pretrained checkpoint (checkpoint_dir=None) or a local fine-tuned one;
+    - features: the robot's true shapes (robotboot/embodiment/adapter.py), not the checkpoint's 6-D;
+    - cameras: renamed with LeRobot's rename_observations_processor;
+    - normalization: TRAIN-split stats (robotboot/data/stats.py) override whatever the processor
+      files carry. LeRobot keeps explicitly passed stats over saved state
+      (processor/normalize_processor.py NormalizerProcessorStep.load_state_dict).
+    """
+    spec = spec or CheckpointSpec.from_yaml()
+    if checkpoint_dir is None:
+        cfg = load_config(spec, device)
+        weights, revision = spec.policy_repo_id, spec.policy_revision
+    else:
+        cfg = PreTrainedConfig.from_pretrained(str(checkpoint_dir))
+        if not isinstance(cfg, SmolVLAConfig):
+            raise TypeError(f"Expected SmolVLAConfig, got {type(cfg).__name__}")
+        cfg.device = device
+        cfg.vlm_model_name = pinned_backbone_path(spec)
+        weights, revision = str(checkpoint_dir), None
+    cfg.input_features = dict(input_features)
+    cfg.output_features = dict(output_features)
+    policy = SmolVLAPolicy.from_pretrained(weights, config=cfg, revision=revision)
+    norm_features = {**cfg.input_features, **cfg.output_features}
+    preprocessor, postprocessor = make_pre_post_processors(
+        cfg,
+        pretrained_path=weights,
+        pretrained_revision=revision,
+        preprocessor_overrides={
+            "device_processor": {"device": device},
+            "tokenizer_processor": {"tokenizer_name": cfg.vlm_model_name},
+            "rename_observations_processor": {"rename_map": dict(rename_map)},
+            "normalizer_processor": {"stats": stats, "features": norm_features,
+                                     "norm_map": cfg.normalization_mapping},
+        },
+        postprocessor_overrides={
+            "device_processor": {"device": "cpu"},
+            "unnormalizer_processor": {"stats": stats, "features": dict(cfg.output_features),
+                                       "norm_map": cfg.normalization_mapping},
+        },
+    )
+    return LoadedPolicy(policy, preprocessor, postprocessor, cfg, cfg.vlm_model_name)
