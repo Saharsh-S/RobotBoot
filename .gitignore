@@ -5,3 +5,6 @@ __pycache__/
 outputs/
 .DS_Store
 ._*
+
+# Local-only
+robotboot-specs/
