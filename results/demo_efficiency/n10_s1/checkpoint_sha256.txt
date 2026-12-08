@@ -1,0 +1,1 @@
+f7ed65d6d7da9d4b96f3863e2037a78705dc2ee9943f86fe1b266124e3e86a91  outputs/demo_efficiency/n10_s1/best/pretrained_model/model.safetensors

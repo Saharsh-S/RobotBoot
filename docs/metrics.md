@@ -85,3 +85,20 @@ unchanged.
 3. Compute the Pearson correlation of grayscale pixels for both, and save a figure.
 
 The higher correlation tells which orientation the sim matches.
+
+## Comparing runs (added in Spec 06; does not change metrics v1)
+
+Used by `robotboot/eval/compare.py` and `scripts/compare_runs.py` for every checkpoint comparison
+in Specs 06–07. Both runs must be offline evaluations of the same split with the same EvalConfig.
+
+| Item | Definition |
+|---|---|
+| Pairing | per test episode: Δ = run's episode-weighted normalized MAE − base's, same episodes, points and seed |
+| Interval | 95 % percentile bootstrap of mean Δ over episodes (10,000 resamples, seed 0) |
+| Noise floor | std of normalized MAE across 5 sampling seeds, from the **base** run (Spec 05: 0.0055) |
+| "Better" / "worse" | the interval excludes 0 **and** \|mean Δ\| > 2 × noise floor |
+| Otherwise | "no detectable difference" |
+| Regression check | any action dim or chunk position whose normalized MAE rises by more than 2 × noise floor |
+
+Why both conditions: the bootstrap covers which test episodes we happened to get; the noise floor
+covers the sampling noise of flow matching. A difference must survive both.

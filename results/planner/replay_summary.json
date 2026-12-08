@@ -1,0 +1,382 @@
+{
+ "label": "measured",
+ "checkpoint": "outputs/finetune_full/best/pretrained_model",
+ "device": "mps",
+ "results": [
+  {
+   "request": "pick up the ketchup and place it in the basket",
+   "planner": "deterministic",
+   "subtask": 0,
+   "instruction": "pick up the ketchup and place it in the basket",
+   "episode": 809,
+   "calls": 3,
+   "mean_mae": 0.08105193823575974,
+   "status": "VERIFIED_PARTIALLY (no verifiable check failed; some conditions unverifiable)",
+   "pre": [
+    {
+     "name": "gripper_open",
+     "status": "PASS",
+     "evidence": "finger gap 0.0776 m at start frame (threshold 0.068)",
+     "value": 0.07757587358355522
+    },
+    {
+     "name": "object_visible",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs camera images, object detector: no object detector or scene annotation in our data",
+     "value": null
+    }
+   ],
+   "post": [
+    {
+     "name": "arm_moved",
+     "status": "PASS",
+     "evidence": "eef path 1.189 m (min 0.1)",
+     "value": 1.1891440978379288
+    },
+    {
+     "name": "release_commanded",
+     "status": "PASS",
+     "evidence": "last gripper command -1",
+     "value": -1.0
+    },
+    {
+     "name": "execution_consistent",
+     "status": "PASS",
+     "evidence": "0.7% of 139 steps above 4.41",
+     "value": 0.007194244604316547
+    },
+    {
+     "name": "object_in_basket",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs object pose, basket pose: no object/basket state in the dataset",
+     "value": null
+    }
+   ],
+   "flagged": 1,
+   "n_steps": 139
+  },
+  {
+   "request": "put the milk in the basket",
+   "planner": "deterministic",
+   "subtask": 0,
+   "instruction": "pick up the milk and place it in the basket",
+   "episode": 851,
+   "calls": 3,
+   "mean_mae": 0.06500944246848424,
+   "status": "VERIFIED_PARTIALLY (no verifiable check failed; some conditions unverifiable)",
+   "pre": [
+    {
+     "name": "gripper_open",
+     "status": "PASS",
+     "evidence": "finger gap 0.0776 m at start frame (threshold 0.068)",
+     "value": 0.07757586240768433
+    },
+    {
+     "name": "object_visible",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs camera images, object detector: no object detector or scene annotation in our data",
+     "value": null
+    }
+   ],
+   "post": [
+    {
+     "name": "arm_moved",
+     "status": "PASS",
+     "evidence": "eef path 1.157 m (min 0.1)",
+     "value": 1.1574649194284075
+    },
+    {
+     "name": "release_commanded",
+     "status": "PASS",
+     "evidence": "last gripper command -1",
+     "value": -1.0
+    },
+    {
+     "name": "execution_consistent",
+     "status": "PASS",
+     "evidence": "0.0% of 135 steps above 4.41",
+     "value": 0.0
+    },
+    {
+     "name": "object_in_basket",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs object pose, basket pose: no object/basket state in the dataset",
+     "value": null
+    }
+   ],
+   "flagged": 0,
+   "n_steps": 135
+  },
+  {
+   "request": "put the alphabet soup and the butter in the basket",
+   "planner": "deterministic",
+   "subtask": 0,
+   "instruction": "pick up the alphabet soup and place it in the basket",
+   "episode": 813,
+   "calls": 4,
+   "mean_mae": 0.07265492156147957,
+   "status": "VERIFIED_PARTIALLY (no verifiable check failed; some conditions unverifiable)",
+   "pre": [
+    {
+     "name": "gripper_open",
+     "status": "PASS",
+     "evidence": "finger gap 0.0776 m at start frame (threshold 0.068)",
+     "value": 0.07757584750652313
+    },
+    {
+     "name": "object_visible",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs camera images, object detector: no object detector or scene annotation in our data",
+     "value": null
+    }
+   ],
+   "post": [
+    {
+     "name": "arm_moved",
+     "status": "PASS",
+     "evidence": "eef path 1.277 m (min 0.1)",
+     "value": 1.2772092082265338
+    },
+    {
+     "name": "release_commanded",
+     "status": "PASS",
+     "evidence": "last gripper command -1",
+     "value": -1.0
+    },
+    {
+     "name": "execution_consistent",
+     "status": "PASS",
+     "evidence": "1.3% of 153 steps above 4.41",
+     "value": 0.013071895424836602
+    },
+    {
+     "name": "object_in_basket",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs object pose, basket pose: no object/basket state in the dataset",
+     "value": null
+    }
+   ],
+   "flagged": 2,
+   "n_steps": 153
+  },
+  {
+   "request": "put the alphabet soup and the butter in the basket",
+   "planner": "deterministic",
+   "subtask": 1,
+   "instruction": "pick up the butter and place it in the basket",
+   "episode": 827,
+   "calls": 4,
+   "mean_mae": 0.09843132272362709,
+   "status": "VERIFIED_PARTIALLY (no verifiable check failed; some conditions unverifiable)",
+   "pre": [
+    {
+     "name": "gripper_open",
+     "status": "PASS",
+     "evidence": "finger gap 0.0776 m at start frame (threshold 0.068)",
+     "value": 0.07757585495710373
+    },
+    {
+     "name": "object_visible",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs camera images, object detector: no object detector or scene annotation in our data",
+     "value": null
+    }
+   ],
+   "post": [
+    {
+     "name": "arm_moved",
+     "status": "PASS",
+     "evidence": "eef path 1.302 m (min 0.1)",
+     "value": 1.3022861600640359
+    },
+    {
+     "name": "release_commanded",
+     "status": "PASS",
+     "evidence": "last gripper command -1",
+     "value": -1.0
+    },
+    {
+     "name": "execution_consistent",
+     "status": "PASS",
+     "evidence": "0.6% of 154 steps above 4.41",
+     "value": 0.006493506493506494
+    },
+    {
+     "name": "object_in_basket",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs object pose, basket pose: no object/basket state in the dataset",
+     "value": null
+    }
+   ],
+   "flagged": 1,
+   "n_steps": 154
+  },
+  {
+   "request": "pick up the banana",
+   "planner": "deterministic",
+   "status": "REJECTED",
+   "reason": "object 'banana' is not in the skill registry; known: ['alphabet soup', 'bbq sauce', 'butter', 'chocolate pudding', 'cream cheese', 'ketchup', 'milk', 'orange juice', 'salad dressing', 'tomato sauce']"
+  },
+  {
+   "request": "put the ketchup in the fridge",
+   "planner": "deterministic",
+   "status": "REJECTED",
+   "reason": "object 'ketchup in the fridge' is not in the skill registry; known: ['alphabet soup', 'bbq sauce', 'butter', 'chocolate pudding', 'cream cheese', 'ketchup', 'milk', 'orange juice', 'salad dressing', 'tomato sauce']"
+  },
+  {
+   "request": "put the milk in the basket",
+   "planner": "deterministic (fallback after 2 invalid LLM outputs)",
+   "subtask": 0,
+   "instruction": "pick up the milk and place it in the basket",
+   "episode": 851,
+   "calls": 3,
+   "mean_mae": 0.06500944246848424,
+   "status": "VERIFIED_PARTIALLY (no verifiable check failed; some conditions unverifiable)",
+   "pre": [
+    {
+     "name": "gripper_open",
+     "status": "PASS",
+     "evidence": "finger gap 0.0776 m at start frame (threshold 0.068)",
+     "value": 0.07757586240768433
+    },
+    {
+     "name": "object_visible",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs camera images, object detector: no object detector or scene annotation in our data",
+     "value": null
+    }
+   ],
+   "post": [
+    {
+     "name": "arm_moved",
+     "status": "PASS",
+     "evidence": "eef path 1.157 m (min 0.1)",
+     "value": 1.1574649194284075
+    },
+    {
+     "name": "release_commanded",
+     "status": "PASS",
+     "evidence": "last gripper command -1",
+     "value": -1.0
+    },
+    {
+     "name": "execution_consistent",
+     "status": "PASS",
+     "evidence": "0.0% of 135 steps above 4.41",
+     "value": 0.0
+    },
+    {
+     "name": "object_in_basket",
+     "status": "UNVERIFIABLE",
+     "evidence": "needs object pose, basket pose: no object/basket state in the dataset",
+     "value": null
+    }
+   ],
+   "flagged": 0,
+   "n_steps": 135
+  }
+ ],
+ "instruction_probe": [
+  {
+   "episode": 832,
+   "recorded_task": "orange juice",
+   "other_instruction": "ketchup",
+   "mae_right_vs_recorded": 0.07477857172489166,
+   "mae_other_vs_recorded": 0.10284680873155594,
+   "mae_between_chunks": 0.07752922177314758
+  },
+  {
+   "episode": 809,
+   "recorded_task": "ketchup",
+   "other_instruction": "cream cheese",
+   "mae_right_vs_recorded": 0.07229157537221909,
+   "mae_other_vs_recorded": 0.1181444451212883,
+   "mae_between_chunks": 0.07881687581539154
+  },
+  {
+   "episode": 982,
+   "recorded_task": "cream cheese",
+   "other_instruction": "bbq sauce",
+   "mae_right_vs_recorded": 0.10270368307828903,
+   "mae_other_vs_recorded": 0.10181444138288498,
+   "mae_between_chunks": 0.025537872686982155
+  },
+  {
+   "episode": 896,
+   "recorded_task": "bbq sauce",
+   "other_instruction": "alphabet soup",
+   "mae_right_vs_recorded": 0.07199902832508087,
+   "mae_other_vs_recorded": 0.11861318349838257,
+   "mae_between_chunks": 0.07775551080703735
+  },
+  {
+   "episode": 813,
+   "recorded_task": "alphabet soup",
+   "other_instruction": "milk",
+   "mae_right_vs_recorded": 0.09598173201084137,
+   "mae_other_vs_recorded": 0.11561594158411026,
+   "mae_between_chunks": 0.03312474489212036
+  },
+  {
+   "episode": 851,
+   "recorded_task": "milk",
+   "other_instruction": "salad dressing",
+   "mae_right_vs_recorded": 0.09728587418794632,
+   "mae_other_vs_recorded": 0.13434337079524994,
+   "mae_between_chunks": 0.0779217928647995
+  },
+  {
+   "episode": 865,
+   "recorded_task": "salad dressing",
+   "other_instruction": "butter",
+   "mae_right_vs_recorded": 0.06829576939344406,
+   "mae_other_vs_recorded": 0.15626974403858185,
+   "mae_between_chunks": 0.11181221157312393
+  },
+  {
+   "episode": 827,
+   "recorded_task": "butter",
+   "other_instruction": "tomato sauce",
+   "mae_right_vs_recorded": 0.07619430869817734,
+   "mae_other_vs_recorded": 0.12380839884281158,
+   "mae_between_chunks": 0.11416058987379074
+  },
+  {
+   "episode": 830,
+   "recorded_task": "tomato sauce",
+   "other_instruction": "chocolate pudding",
+   "mae_right_vs_recorded": 0.0692160502076149,
+   "mae_other_vs_recorded": 0.12357363849878311,
+   "mae_between_chunks": 0.10664916783571243
+  },
+  {
+   "episode": 1081,
+   "recorded_task": "chocolate pudding",
+   "other_instruction": "orange juice",
+   "mae_right_vs_recorded": 0.06838683784008026,
+   "mae_other_vs_recorded": 0.12099027633666992,
+   "mae_between_chunks": 0.09550265967845917
+  }
+ ],
+ "environment": {
+  "python": "3.12.15",
+  "platform": "macOS-15.6-arm64-arm-64bit",
+  "machine": "arm64",
+  "torch.cuda.is_available": "False",
+  "torch.backends.mps.is_available": "True",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "lerobot": "0.7.0",
+  "torch": "2.15.0",
+  "torchvision": "0.29.2",
+  "transformers": "5.22.2",
+  "accelerate": "1.16.0",
+  "huggingface-hub": "2.4.0",
+  "safetensors": "0.8.0",
+  "numpy": "2.2.6",
+  "num2words": "0.5.14",
+  "torchcodec": "0.17.0",
+  "av": "15.1.0",
+  "pytest": "9.2.0"
+ },
+ "wall_seconds": 60.2
+}

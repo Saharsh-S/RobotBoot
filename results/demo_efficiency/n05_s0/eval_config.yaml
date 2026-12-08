@@ -1,0 +1,109 @@
+horizon: 50
+stride: 10
+seed: 0
+batch_size: 4
+device: mps
+truncation: mask_past_episode_end
+metrics_version: 1
+spaces:
+- normalized
+- raw
+split: test
+episode_ids:
+- 809
+- 813
+- 827
+- 830
+- 832
+- 836
+- 837
+- 844
+- 851
+- 865
+- 885
+- 896
+- 901
+- 902
+- 930
+- 942
+- 947
+- 961
+- 962
+- 969
+- 976
+- 978
+- 982
+- 988
+- 989
+- 1015
+- 1045
+- 1058
+- 1059
+- 1061
+- 1067
+- 1073
+- 1081
+- 1082
+- 1099
+- 1102
+- 1108
+- 1111
+- 1127
+- 1135
+- 1145
+- 1159
+- 1171
+- 1201
+- 1216
+- 1228
+- 1231
+- 1246
+- 1250
+- 1259
+checkpoint:
+  source: outputs/demo_efficiency/n05_s0/best/pretrained_model
+  repo_id: lerobot/smolvla_base
+  revision: 5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6
+  backbone: HuggingFaceTB/SmolVLM2-500M-Video-Instruct@4cde9d208e19519c36917aa170fffc7e381aa0ad
+dataset:
+  repo_id: lerobot/libero
+  revision: a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4
+splits_sha256: dce7b895bc5b042b93fd184ec86d56b3bb9e58fbb4ca81f12be66d8761149f72
+normalization:
+  source: train split
+  file: results/stats/train_stats.json
+  sha256: 17b07b4e83a75c2d0906162a6409a405eb1b708da511ee35c9edd75ebf2bf6b9
+robot_config: configs/robots/libero_panda.yaml
+rename_map:
+  observation.images.image: observation.images.camera1
+  observation.images.image2: observation.images.camera2
+noise_floor:
+  episodes:
+  - 809
+  - 813
+  - 827
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+environment:
+  python: 3.12.15
+  platform: macOS-15.6-arm64-arm-64bit
+  machine: arm64
+  torch.cuda.is_available: 'False'
+  torch.backends.mps.is_available: 'True'
+  ffmpeg: ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers
+  lerobot: 0.7.0
+  torch: 2.15.0
+  torchvision: 0.29.2
+  transformers: 5.22.2
+  accelerate: 1.16.0
+  huggingface-hub: 2.4.0
+  safetensors: 0.8.0
+  numpy: 2.2.6
+  num2words: 0.5.14
+  torchcodec: 0.17.0
+  av: 15.1.0
+  pytest: 9.2.0

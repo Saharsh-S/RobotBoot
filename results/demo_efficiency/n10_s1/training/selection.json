@@ -1,0 +1,15 @@
+{
+ "label": "measured",
+ "rule": "lowest validation loss among saved checkpoints",
+ "best_step": 1000,
+ "best_val_loss": 0.6527,
+ "last_step": 6000,
+ "saved_steps": [
+  1000,
+  2000,
+  3000,
+  4000,
+  5000,
+  6000
+ ]
+}

@@ -10,6 +10,7 @@ dependencies = [
     "lerobot[smolvla,dataset]==0.7.0",
     "matplotlib",  # plots (Spec 00 stack)
     "pydantic>=2.14,<3",
+    "streamlit>=1.68.0",
 ]
 
 [project.optional-dependencies]

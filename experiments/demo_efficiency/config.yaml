@@ -1,0 +1,57 @@
+# PRE-REGISTRATION: demo-count experiment (Spec 07). Written 2026-12-02, BEFORE any Spec 07 run.
+# Do not edit after the first run. Any change = a new file (config_v2.yaml) with the reason, and
+# every run made under v1 stays reported.
+version: 1
+question: >
+  How does the number of target-robot demonstrations per task used for fine-tuning affect
+  pretrained SmolVLA's held-out performance on LIBERO-Object, and where do improvements diminish?
+hypothesis: >
+  Offline test error drops steeply from 0 -> 5 -> 10 demos per task and flattens by 25-34.
+  Smaller subsets overfit more (larger validation-minus-train loss gap).
+  (To be tested, not assumed.)
+
+conditions:
+  demos_per_task: [0, 5, 10, 25, 34]     # 34 = smallest task's train count (Spec 03); 50 is infeasible
+  total_episodes: [0, 50, 100, 250, 340]  # x 10 tasks
+  n0: "the Spec 05 pretrained baseline (results/baseline), not retrained"
+
+seeds:
+  chains: [0, 1, 2]                       # one seed per chain: subset draw AND training seed
+  training_seed_rule: "train seed = 1000 + chain seed"   # 1000 = recipe default (v1 and v2)
+  eval_sampling_seed: 0                   # Spec 05 EvalConfig, identical for every run
+
+subsets:
+  file: experiments/demo_efficiency/subsets.json
+  code: robotboot/data/subsets.py
+  method: nested per chain, per task, train split only (see subsets.json "method")
+
+recipe:
+  doc: docs/training_recipe.md
+  recipe_version: 2                       # v1 -> v2 (precision only) before any run: v1 took 9.2 s/step on a T4
+  identical_to_spec06: true               # same lr, schedule, batch 32, eval/save cadence, precision
+  steps_rule: >
+    the step count actually used by the Spec 06 full run (outputs/finetune_full/plan.json "steps";
+    6000 unless the Kaggle timing test lowered it). The same for every condition: a fixed compute
+    budget, so smaller subsets see more epochs. Epochs-equivalent is logged per run.
+  normalization_stats: "results/stats/train_stats.json (whole train split) for every condition"
+  stats_reason: >
+    the frozen eval harness normalizes with these stats, so training must use the same ones.
+    They contain no val/test data; they do include train episodes outside a small subset
+    (threat to validity, reported).
+  checkpoint_selection: "lowest validation loss among saved checkpoints (30 val episodes), every condition"
+
+evaluation:
+  offline: "scripts/eval.py --split test, EvalConfig v1 (Spec 05), metrics_version 1, on the Mac (MPS)"
+  rollouts: "scripts/rollout_libero.py protocol v1 (Kaggle), for every trained run"
+  comparison_rule: "docs/metrics.md 'Comparing runs' for pairwise claims"
+  per_condition_summary: "mean, std, min, max over the 3 chains; overlapping min-max ranges = no claim of a difference"
+
+secondary_comparison:
+  random_vs_diversity_selection: not run    # optional in Spec 07; skipped to fit the compute budget
+
+hardware:
+  training_and_rollouts: Kaggle Notebook GPU (type recorded per run in manifest.json)
+  offline_eval: Apple M1, MPS
+
+runs: 12                                   # 4 trained conditions x 3 chains (+ N=0 baseline)
+run_id_format: "n{demos_per_task:02d}_s{chain}"   # e.g. n05_s0

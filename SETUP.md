@@ -10,8 +10,8 @@ brew install ffmpeg                      # installed: ffmpeg 9.1
 cd RobotBoot
 uv sync --python 3.12                    # installs exactly what uv.lock pins
 
-# 3. Every new shell: activate env + point the Hugging Face cache at the external drive
-source scripts/env.sh                    # HF_HOME=/Volumes/ANOUSHKA/robotboot/hf_home
+# 3. Every new shell: activate env + point the Hugging Face cache at the internal disk
+source scripts/env.sh                    # HF_HOME=~/.cache/robotboot/hf_home (override: ROBOTBOOT_HF_HOME)
 
 # 4. Verify
 python scripts/smoke_imports.py          # -> docs/env_versions.txt
@@ -21,6 +21,8 @@ python -m pytest -v                      # ROBOTBOOT_SKIP_MODEL_TESTS=1 skips th
 ```
 
 Notes
-- The external drive is exFAT. macOS emulates the symlinks the HF cache needs (you'll see `._*` files); this works.
+- Keep the Hugging Face cache on an APFS/ext4 disk. An exFAT drive was tried and rejected: macOS adds a hidden
+  `._<name>` twin per file that LeRobot's parquet glob picks up, and a copy onto it silently corrupted a
+  checkpoint. Verify large files by SHA-256 after any copy.
 - On another machine (e.g. Kaggle), set `HF_HOME` to any writable path instead of sourcing `scripts/env.sh`.
 - Checkpoint and backbone revisions are pinned in `configs/checkpoint.yaml`.

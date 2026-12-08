@@ -1,0 +1,30 @@
+# Spec 08B execution shim parameters, each with provenance (documented / measured / unknown / chosen).
+# Used by scripts/control_analysis.py (offline analysis only; nothing here drives a robot).
+robot_config: configs/robots/libero_panda.yaml
+
+timing:
+  control_hz: {value: 20, provenance: documented, source: "Spec 04 decision 22; LeRobot LiberoEnv fps 20"}
+  chunk_size_H: {value: 50, provenance: documented, source: "docs/smolvla_config.json chunk_size"}
+  n_action_steps: {value: 50, provenance: documented, source: "docs/smolvla_config.json n_action_steps; rollout protocol v1"}
+
+clamp:
+  # Commands are normalized delta-eef + gripper; the env's action space is the documented bound.
+  action_low: {value: [-1, -1, -1, -1, -1, -1, -1], provenance: documented, source: "libero_panda.yaml action.bound_low"}
+  action_high: {value: [1, 1, 1, 1, 1, 1, 1], provenance: documented, source: "libero_panda.yaml action.bound_high"}
+  joint_limits: {value: null, provenance: unknown, note: "Panda sim joint limits unknown (Spec 04); commands are not joint positions anyway -> joint clamp disabled"}
+
+rate_limit:
+  dims: [0, 1, 2, 3, 4, 5]          # gripper (6) is binary: limiting it would only delay grasp/release
+  rule: {value: "99.5th percentile of |a_t - a_{t-1}| per dim over all TRAIN-split actions", provenance: chosen}
+  max_delta: {value: null, provenance: measured, note: "computed at run time -> results/control/metrics.json shim_params"}
+
+ema:
+  dims: [0, 1, 2, 3, 4, 5]
+  alphas: {value: [0.9, 0.7, 0.5, 0.3], provenance: chosen, source: "Spec 08B procedure"}
+
+temporal_ensemble:
+  m: {value: 0.01, provenance: documented, source: "ACT (Zhao et al. 2023) exp(-m*i) weights, i = 0 oldest; m = 0.01"}
+  query_every_steps: {value: 10, provenance: chosen, note: "the only chunk spacing saved by the Spec 05 eval (stride 10)"}
+
+phase_lag:
+  max_lag_steps: {value: 15, provenance: chosen}

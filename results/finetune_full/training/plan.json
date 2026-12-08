@@ -1,0 +1,8 @@
+{
+ "label": "measured (seconds_per_step) / chosen (steps)",
+ "seconds_per_step_batch32": 2.0217034101486204,
+ "target_steps": 6000,
+ "max_hours": 4.0,
+ "steps": 6000,
+ "projected_hours": 3.3695056835810338
+}
